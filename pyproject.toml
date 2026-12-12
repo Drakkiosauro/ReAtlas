@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.25", "editables>=0.5"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reatlas"
+version = "0.1.0"
+description = "ReAtlas — Unified MCP Server & CLI for Defensive Reverse Engineering and Malware Triage"
+readme = "README.md"
+license = { text = "MIT" }
+keywords = ["reverse-engineering", "malware-analysis", "mcp", "yara", "ghidra", "radare2", "capa"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "capstone>=5.0",
+    "flare-capa>=10.0",
+    "flare-floss>=3.2",
+    "lief>=1.0",
+    "mcp>=1.2",
+    "minidump>=0.0.24",
+    "pefile>=2024.8",
+    "ppdeep>=20200505",
+    "pydantic>=2.10",
+    "python-flirt>=0.8",
+    "pyyaml>=6.0",
+    "r2pipe>=2.0",
+    "rich>=13.0",
+    "typer>=0.15",
+    "yara-python>=4.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+# Native TLSH (needs a C++ compiler on Windows; py-tlsh ships no win_amd64 wheel). Without it ReAtlas uses
+# the verified pure-Python port in reatlas/core/tlsh_py.py.
+tlsh = [
+    "py-tlsh>=4.7",
+]
+
+[project.scripts]
+reatlas = "reatlas.cli.app:main"
+reatlas-mcp = "reatlas.mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["reatlas"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"reatlas/playbooks" = "reatlas/playbooks"
+"reatlas/rules" = "reatlas/rules"
+"reatlas/kb" = "reatlas/kb"
+"reatlas/adapters/ghidra_scripts" = "reatlas/adapters/ghidra_scripts"
+"skills/reatlas" = "reatlas/skills_bundle/reatlas"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

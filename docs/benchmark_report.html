@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
+<title>ReAtlas Quantitative Benchmark Report</title>
+<style>
+:root {
+  --bg: #0B0C0A; --surface: #111310; --surface-alt: #161914; --well: #050605;
+  --border: #252922; --border-strong: #394035; --text: #E6EBE4; --muted: #8C9689;
+  --accent: #00E676; --accent-dim: rgba(0, 230, 118, 0.12);
+  --warn: #FFB800; --warn-dim: rgba(255, 184, 0, 0.13);
+  --danger: #FF3B30; --danger-dim: rgba(255, 59, 48, 0.14);
+  --mono: 'JetBrains Mono', 'Cascadia Code', 'IBM Plex Mono', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.shell { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-direction: column; gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--border); padding: 18px 20px; }
+.exec-header { border-top: 2px solid var(--accent); }
+.brand-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
+h1 { margin: 6px 0; font-size: 22px; }
+h2 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
+.muted, .head-note { color: var(--muted); font-size: 11px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 14px 16px; }
+.kpi-warn { border-left-color: var(--warn); }
+.kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.kpi-value { font-size: 28px; font-weight: 700; margin: 4px 0 2px; }
+.kpi-sub { font-size: 11px; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th, .data-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.data-table th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--surface-alt); }
+.data-table th.num, .data-table td.num { text-align: right; }
+.txt-ok { color: var(--accent); font-weight: 700; }
+.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border: 1px solid var(--border-strong); }
+.badge-ok { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.sec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.sec-box { background: var(--surface-alt); border: 1px solid var(--border); padding: 12px 14px; }
+.report-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="panel exec-header">
+    <div class="brand-tag">REATLAS QUANTITATIVE BENCHMARK</div>
+    <h1>Measured Context Economy, Catalog Footprint &amp; Engine Latency</h1>
+    <div class="muted">
+      Generated 2026-12-10 19:30:21 UTC | Mode: FULL |
+      Host: Windows-10-10.0.19044-SP0 | Python 3.12.10 | ReAtlas v0.1.0
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Closed MCP Tools</div><div class="kpi-value">14</div><div class="kpi-sub">-97.0% catalog tokens vs Arkana</div></div>
+    <div class="kpi-card"><div class="kpi-label">Context Reduction</div><div class="kpi-value">82.6%</div><div class="kpi-sub">55,820 approx. tokens saved</div></div>
+    <div class="kpi-card kpi-warn"><div class="kpi-label">Ghidra Warm Speedup</div><div class="kpi-value">4.61x</div><div class="kpi-sub">-process -noanalysis project reuse</div></div>
+    <div class="kpi-card"><div class="kpi-label">28 YARA Rules FP Rate</div><div class="kpi-value">0.00%</div><div class="kpi-sub">0 FPs on Windows system binaries</div></div>
+    <div class="kpi-card"><div class="kpi-label">Epistemic Guards</div><div class="kpi-value">100%</div><div class="kpi-sub">Missing &amp; forged evidence_id blocked</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Experiment A — Initial MCP Catalog Token Footprint</h2><span class="head-note">Formula: approx_tokens = round(chars / 4)</span></div>
+    <svg viewBox="0 0 890 118" width="100%" height="118" role="img" aria-label="Benchmark chart" style="display:block;max-width:100%"><text x="230" y="26" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">ReAtlas (14 tools)</text><rect x="240" y="13" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="13" width="14.6" height="18" fill="#00E676"/><text x="730" y="26" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">2,392.0 tok (live)</text><text x="230" y="60" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">Reversecore_MCP (195 tools)</text><rect x="240" y="47" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="47" width="266.1" height="18" fill="#FFB800"/><text x="730" y="60" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">43,680.0 tok (AST)</text><text x="230" y="94" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">Arkana (308 tools)</text><rect x="240" y="81" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="81" width="480.0" height="18" fill="#FF3B30"/><text x="730" y="94" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">78,805.0 tok (AST)</text></svg>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Experiment B — Context Reduction (Summary-First Envelope vs. Disk Evidence)</h2><span class="head-note">Budget cap: 8,000 chars soft / 32,768 bytes hard</span></div>
+    <svg viewBox="0 0 890 152" width="100%" height="152" role="img" aria-label="Benchmark chart" style="display:block;max-width:100%"><text x="230" y="26" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">hostname.exe</text><rect x="240" y="13" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="13" width="330.9" height="18" fill="#00E676"/><text x="730" y="26" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">68.9% (19,551 / 62,919 B)</text><text x="230" y="60" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">whoami.exe</text><rect x="240" y="47" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="47" width="436.9" height="18" fill="#00E676"/><text x="730" y="60" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">91.0% (16,938 / 188,820 B)</text><text x="230" y="94" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">synthetic_multilayer_ps1.ps1</text><rect x="240" y="81" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="81" width="206.3" height="18" fill="#FFB800"/><text x="730" y="94" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">43.0% (10,649 / 18,677 B)</text><text x="230" y="128" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">OVERALL COMBINED</text><rect x="240" y="115" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="115" width="396.3" height="18" fill="#00E676"/><text x="730" y="128" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">82.6% (55,820 tok saved)</text></svg>
+    <div class="table-wrap" style="margin-top:16px">
+      <table class="data-table">
+        <thead><tr><th>Target</th><th>Tool</th><th>Engine</th><th class="num">Raw Disk (B)</th><th class="num">Envelope (B)</th><th class="num">Saved %</th><th>Budget</th></tr></thead>
+        <tbody><tr><td><code>hostname.exe</code></td><td><code>triage_binary</code></td><td><code>lief</code></td><td class='num'>6,662</td><td class='num'>1,584</td><td class='num txt-ok'>76.2%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>hostname.exe</code></td><td><code>detect_protections</code></td><td><code>diec</code></td><td class='num'>3,475</td><td class='num'>1,441</td><td class='num txt-ok'>58.5%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>hostname.exe</code></td><td><code>analyze_capabilities</code></td><td><code>flare-capa</code></td><td class='num'>2,759</td><td class='num'>1,116</td><td class='num txt-ok'>59.5%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>hostname.exe</code></td><td><code>extract_strings_iocs</code></td><td><code>flare-floss</code></td><td class='num'>20,249</td><td class='num'>1,650</td><td class='num txt-ok'>91.8%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>hostname.exe</code></td><td><code>list_code_units</code></td><td><code>radare2</code></td><td class='num'>9,805</td><td class='num'>7,542</td><td class='num txt-ok'>23.1%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>hostname.exe</code></td><td><code>inspect_code</code></td><td><code>radare2</code></td><td class='num'>19,969</td><td class='num'>6,218</td><td class='num txt-ok'>68.9%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>whoami.exe</code></td><td><code>triage_binary</code></td><td><code>lief</code></td><td class='num'>10,281</td><td class='num'>1,580</td><td class='num txt-ok'>84.6%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>whoami.exe</code></td><td><code>detect_protections</code></td><td><code>diec</code></td><td class='num'>3,474</td><td class='num'>1,439</td><td class='num txt-ok'>58.6%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>whoami.exe</code></td><td><code>analyze_capabilities</code></td><td><code>flare-capa</code></td><td class='num'>4,172</td><td class='num'>1,226</td><td class='num txt-ok'>70.6%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>whoami.exe</code></td><td><code>extract_strings_iocs</code></td><td><code>flare-floss</code></td><td class='num'>80,237</td><td class='num'>1,574</td><td class='num txt-ok'>98.0%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>whoami.exe</code></td><td><code>list_code_units</code></td><td><code>radare2</code></td><td class='num'>70,763</td><td class='num'>4,921</td><td class='num txt-ok'>93.0%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>whoami.exe</code></td><td><code>inspect_code</code></td><td><code>radare2</code></td><td class='num'>19,893</td><td class='num'>6,198</td><td class='num txt-ok'>68.8%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>synthetic_multilayer_ps1.ps1</code></td><td><code>triage_binary</code></td><td><code>script_triage</code></td><td class='num'>2,087</td><td class='num'>1,449</td><td class='num txt-ok'>30.6%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>synthetic_multilayer_ps1.ps1</code></td><td><code>detect_protections</code></td><td><code>diec</code></td><td class='num'>2,102</td><td class='num'>1,330</td><td class='num txt-ok'>36.7%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>synthetic_multilayer_ps1.ps1</code></td><td><code>extract_strings_iocs</code></td><td><code>native_utf8_utf16_extractor</code></td><td class='num'>4,277</td><td class='num'>1,455</td><td class='num txt-ok'>66.0%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>synthetic_multilayer_ps1.ps1</code></td><td><code>list_code_units</code></td><td><code>static_script_analyzer</code></td><td class='num'>8,399</td><td class='num'>4,732</td><td class='num txt-ok'>43.7%</td><td><span class='badge badge-ok'>PASS</span></td></tr><tr><td><code>synthetic_multilayer_ps1.ps1</code></td><td><code>inspect_code</code></td><td><code>static_script_analyzer</code></td><td class='num'>1,812</td><td class='num'>1,683</td><td class='num txt-ok'>7.1%</td><td><span class='badge badge-ok'>PASS</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Experiment C — Cold vs. Warm (-noanalysis) vs. SHA-256 Cache Latency</h2><span class="head-note">Target: hostname.exe (clean temporary REATLAS_HOME)</span></div>
+    <svg viewBox="0 0 890 458" width="100%" height="458" role="img" aria-label="Benchmark chart" style="display:block;max-width:100%"><text x="230" y="26" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">triage_binary (LIEF) [COLD]</text><rect x="240" y="13" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="13" width="47.2" height="18" fill="#FFB800"/><text x="730" y="26" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">5,914.8 ms (1.0x)</text><text x="230" y="60" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">triage_binary (LIEF) [CACHE]</text><rect x="240" y="47" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="47" width="2.0" height="18" fill="#00E676"/><text x="730" y="60" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">73.1 ms (80.9x)</text><text x="230" y="94" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">detect_protections (DIE 4.0) [COLD</text><rect x="240" y="81" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="81" width="7.7" height="18" fill="#FFB800"/><text x="730" y="94" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">969.2 ms (1.0x)</text><text x="230" y="128" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">detect_protections (DIE 4.0) [CACH</text><rect x="240" y="115" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="115" width="2.0" height="18" fill="#00E676"/><text x="730" y="128" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">84.5 ms (11.5x)</text><text x="230" y="162" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">list_code_units (Radare2) [COLD]</text><rect x="240" y="149" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="149" width="3.9" height="18" fill="#FFB800"/><text x="730" y="162" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">488.4 ms (1.0x)</text><text x="230" y="196" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">list_code_units (Radare2) [CACHE]</text><rect x="240" y="183" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="183" width="2.0" height="18" fill="#00E676"/><text x="730" y="196" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">43.1 ms (11.3x)</text><text x="230" y="230" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">analyze_capabilities (Mandiant CAP</text><rect x="240" y="217" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="217" width="72.0" height="18" fill="#FFB800"/><text x="730" y="230" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">9,025.5 ms (1.0x)</text><text x="230" y="264" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">analyze_capabilities (Mandiant CAP</text><rect x="240" y="251" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="251" width="2.0" height="18" fill="#00E676"/><text x="730" y="264" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">44.8 ms (201.6x)</text><text x="230" y="298" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">extract_strings_iocs (Mandiant FLO</text><rect x="240" y="285" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="285" width="285.4" height="18" fill="#FFB800"/><text x="730" y="298" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">35,771.9 ms (1.0x)</text><text x="230" y="332" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">extract_strings_iocs (Mandiant FLO</text><rect x="240" y="319" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="319" width="2.3" height="18" fill="#00E676"/><text x="730" y="332" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">294.3 ms (121.5x)</text><text x="230" y="366" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">Ghidra 12.2 [COLD -import]</text><rect x="240" y="353" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="353" width="480.0" height="18" fill="#FF3B30"/><text x="730" y="366" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">60,152.7 ms (1.0x)</text><text x="230" y="400" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">Ghidra 12.2 [WARM -noanalysis]</text><rect x="240" y="387" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="387" width="104.2" height="18" fill="#FFB800"/><text x="730" y="400" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">13,055.8 ms (4.61x)</text><text x="230" y="434" text-anchor="end" fill="#E6EBE4" font-size="11" font-family="monospace">Ghidra 12.2 [SHA-256 CACHE]</text><rect x="240" y="421" width="480" height="18" fill="#050605" stroke="#252922" stroke-width="1"/><rect x="240" y="421" width="2.0" height="18" fill="#00E676"/><text x="730" y="434" text-anchor="start" fill="#E6EBE4" font-size="11" font-family="monospace">40.7 ms (1477x)</text></svg>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Experiment D — Epistemic &amp; Security Resilience</h2><span class="head-note">Verified live against real binaries and fixtures</span></div>
+    <div class="sec-grid">
+      <div class="sec-box">
+        <div class="kpi-label">28 Curated YARA Rules</div>
+        <p>Compiled: <strong>28</strong> | Benign FPs: <strong>0</strong> (0.00%)</p>
+      </div>
+      <div class="sec-box">
+        <div class="kpi-label">Anti-Hallucination Notebook</div>
+        <p>Empty anchor blocked: <strong>True</strong> (VALIDATION_ERROR)<br>Forged ID blocked: <strong>True</strong> (VALIDATION_ERROR)</p>
+      </div>
+      <div class="sec-box">
+        <div class="kpi-label">Auto YARA Rule Generator</div>
+        <p>Compiled: <strong>True</strong> | Target Match: <strong>True</strong><br>Benign Corpus (2 files): <strong>0 FP</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="report-footer">
+    <span>ReAtlas v0.1.0 — Reproducible Benchmark (`python scripts/benchmark_reatlas.py`)</span>
+    <span>100% offline self-contained HTML5 + inline SVG (zero external CDNs)</span>
+  </footer>
+</div>
+</body>
+</html>

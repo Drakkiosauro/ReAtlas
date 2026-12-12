@@ -1,0 +1,5977 @@
+version: 1
+generated_by: scripts/build_winapi_kb.py
+notes: Own-words descriptions; ATT&CK/MBC from capa rule metadata. A/W and Ex suffixes are folded at lookup.
+apis:
+- name: CoCreateInstance
+  dlls:
+  - ole32
+  category: host
+  description: Instancia objeto COM.
+  description_source: curated
+  params:
+  - rclsid
+  - riid
+  attack:
+  - T1047
+  - T1053.005
+  - T1518.001
+  - T1547.009
+  - T1562.004
+  mbc:
+  - C0002.010
+  - C0025.002
+  watch: CLSIDs de Task Scheduler/WMI/BITS (persistência/execução).
+  capa_rules_count: 12
+  capa_rules_sample:
+  - access firewall policy via INetFwPolicy2
+  - access firewall rule properties via INetFwRule
+  - access firewall settings via INetFwMgr
+  - connect to WMI namespace via WbemLocator
+  - create shortcut via IShellLink
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: system
+  dlls:
+  - msvcr100
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 10 regra(s) capa (ex.: capture network configuration via ifconfig; capture network
+    configuration via ipconfig; enumerate device drivers on Linux).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  - T1059.004
+  - T1082
+  - T1518.001
+  - T1562.004
+  - T1652
+  mbc:
+  - C0017
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 10
+  capa_rules_sample:
+  - capture network configuration via ifconfig
+  - capture network configuration via ipconfig
+  - enumerate device drivers on Linux
+  - execute command
+  - execute shell command received from socket on Linux
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptAcquireContext
+  dlls:
+  - advapi32
+  category: crypto
+  description: Abre um provedor criptográfico da CryptoAPI.
+  description_source: curated
+  params:
+  - szProvider
+  - dwProvType
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0027.001
+  - C0027.004
+  - C0027.009
+  - C0028
+  - C0028.001
+  - C0031
+  watch: Tipo do provedor indica algoritmo (RSA/AES).
+  capa_rules_count: 7
+  capa_rules_sample:
+  - create new key via CryptAcquireContext
+  - encrypt data using AES via WinAPI
+  - encrypt data using DES via WinAPI
+  - encrypt data using RC4 via WinAPI
+  - encrypt data using RC4 with custom key via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetProcAddress
+  dlls:
+  - kernel32
+  category: dynamic_linking
+  description: Resolve o endereço de uma função exportada.
+  description_source: curated
+  params:
+  - hModule
+  - lpProcName
+  attack:
+  - T1055
+  - T1106
+  - T1129
+  - T1497.001
+  mbc:
+  - B0004
+  - F0015.003
+  watch: Lista de nomes resolvidos (imports ocultos).
+  capa_rules_count: 6
+  capa_rules_sample:
+  - check if process is running under wine
+  - compiled with perl2exe
+  - link function at runtime on Windows
+  - patch process command line
+  - rebuild import table
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: HttpQueryInfo
+  dlls:
+  - wininet
+  category: network
+  description: 'API da categoria ''network'' referenciada por 6 regra(s) capa (ex.: check HTTP status code; get HTTP content length; get HTTP
+    request URI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0002
+  - C0002.014
+  - C0002.017
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 6
+  capa_rules_sample:
+  - check HTTP status code
+  - get HTTP content length
+  - get HTTP request URI
+  - get HTTP response content encoding
+  - get HTTP response date
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateProcess
+  dlls:
+  - kernel32
+  category: process
+  description: Cria um processo.
+  description_source: curated
+  params:
+  - lpApplicationName
+  - lpCommandLine
+  - dwCreationFlags
+  attack:
+  - T1055.004
+  - T1059.003
+  - T1106
+  mbc:
+  - B0022.001
+  - C0017
+  - C0017.003
+  watch: CREATE_SUSPENDED (hollowing) e a linha de comando.
+  capa_rules_count: 5
+  capa_rules_sample:
+  - create a process with modified I/O handles and window
+  - create process on Windows
+  - create process suspended
+  - create reverse shell
+  - inject APC
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CryptEncrypt
+  dlls: []
+  category: crypto
+  description: Cifra dados com a CryptoAPI legada.
+  description_source: curated
+  params:
+  - hKey
+  - pbData
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0027.001
+  - C0027.004
+  - C0027.009
+  - C0031
+  watch: Uso em ransomware ou em canal C2 cifrado.
+  capa_rules_count: 5
+  capa_rules_sample:
+  - encrypt data using AES via WinAPI
+  - encrypt data using DES via WinAPI
+  - encrypt data using RC4 via WinAPI
+  - encrypt data using RC4 with custom key via WinAPI
+  - encrypt or decrypt via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CryptImportKey
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 5 regra(s) capa (ex.: encrypt data using AES via WinAPI; encrypt data using DES via
+    WinAPI; encrypt data using RC4 via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0027.001
+  - C0027.004
+  - C0027.009
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 5
+  capa_rules_sample:
+  - encrypt data using AES via WinAPI
+  - encrypt data using DES via WinAPI
+  - encrypt data using RC4 via WinAPI
+  - encrypt data using RC4 with custom key via WinAPI
+  - encrypt or decrypt via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetModuleHandle
+  dlls:
+  - kernel32
+  category: dynamic_linking
+  description: Obtém handle de módulo já carregado.
+  description_source: curated
+  params:
+  - lpModuleName
+  attack:
+  - T1055.001
+  - T1497.001
+  - T1562.001
+  mbc:
+  - B0004
+  - B0007
+  - B0009
+  - F0004
+  watch: Checagem de DLLs de sandbox/AV.
+  capa_rules_count: 5
+  capa_rules_sample:
+  - check for sandbox and av modules
+  - check if process is running under wine
+  - extract resource via kernel32 functions
+  - inject dll
+  - overwrite DLL .text section to remove hooks
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: OpenProcess
+  dlls:
+  - kernel32
+  category: process
+  description: Obtém handle para outro processo.
+  description_source: curated
+  params:
+  - dwDesiredAccess
+  - dwProcessId
+  attack:
+  - T1055.004
+  - T1057
+  mbc:
+  - B0001
+  - C0065
+  watch: Direitos pedidos (PROCESS_ALL_ACCESS/VM_WRITE) e como o PID foi encontrado.
+  capa_rules_count: 5
+  capa_rules_sample:
+  - check process job object
+  - enumerate process modules
+  - inject APC
+  - open process
+  - read process memory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: socket
+  dlls:
+  - ws2_32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 5 regra(s) capa (ex.: communicate with kernel module via Netlink socket on Linux;
+    create TCP socket; create UDP socket).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0001.003
+  - C0001.010
+  - C0001.011
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 5
+  capa_rules_sample:
+  - communicate with kernel module via Netlink socket on Linux
+  - create TCP socket
+  - create UDP socket
+  - create VMCI socket
+  - create raw socket
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateProcessWithLogon
+  dlls:
+  - advapi32
+  category: process
+  description: 'API da categoria ''process'' referenciada por 4 regra(s) capa (ex.: bypass UAC via token manipulation; create a process with modified
+    I/O handles and window; create process on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1548.002
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - bypass UAC via token manipulation
+  - create a process with modified I/O handles and window
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateProcessWithToken
+  dlls:
+  - advapi32
+  category: process
+  description: 'API da categoria ''process'' referenciada por 4 regra(s) capa (ex.: create a process with modified I/O handles and window; create
+    process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1134.001
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - create a process with modified I/O handles and window
+  - create process on Windows
+  - create process suspended
+  - impersonate user
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptCreateHash
+  dlls:
+  - advapi32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 4 regra(s) capa (ex.: hash data using MD4; hash data using SHA1; hash data with MD5).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0029.001
+  - C0029.002
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - hash data using MD4
+  - hash data using SHA1
+  - hash data with MD5
+  - initialize hashing via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptDecrypt
+  dlls: []
+  category: crypto
+  description: Decifra dados com a CryptoAPI legada.
+  description_source: curated
+  params:
+  - hKey
+  - pbData
+  attack:
+  - T1027
+  - T1140
+  mbc:
+  - C0027
+  - C0027.001
+  - C0027.004
+  - C0027.009
+  - C0031
+  watch: Origem da chave (CryptImportKey/CryptDeriveKey).
+  capa_rules_count: 4
+  capa_rules_sample:
+  - encrypt data using AES via WinAPI
+  - encrypt data using DES via WinAPI
+  - encrypt data using RC4 via WinAPI
+  - encrypt or decrypt via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CryptGenKey
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 4 regra(s) capa (ex.: encrypt data using AES via WinAPI; encrypt data using DES via
+    WinAPI; encrypt data using RC4 via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0027.001
+  - C0027.004
+  - C0027.009
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - encrypt data using AES via WinAPI
+  - encrypt data using DES via WinAPI
+  - encrypt data using RC4 via WinAPI
+  - encrypt or decrypt via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtQuerySystemInformation
+  dlls: []
+  category: system_info
+  description: Consulta informações do sistema (API nativa).
+  description_source: curated
+  params:
+  - SystemInformationClass
+  attack:
+  - T1057
+  - T1082
+  - T1518
+  mbc:
+  - B0001
+  watch: Enumeração de processos/módulos/handles sem APIs documentadas.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - check SystemKernelDebuggerInformation
+  - enumerate processes via NtQuerySystemInformation
+  - get system information on Windows
+  - make suspicious NtQuerySystemInformation call
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: ReadFile
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Lê de arquivo/pipe/dispositivo.
+  description_source: curated
+  params:
+  - hFile
+  - lpBuffer
+  attack:
+  - T1059.003
+  mbc:
+  - B0022.001
+  - C0003
+  - C0003.003
+  - C0051
+  watch: Arquivos sensíveis lidos.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - create reverse shell
+  - read file on Windows
+  - read from mailslot
+  - read pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: SendMessage
+  dlls:
+  - user32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 4 regra(s) capa (ex.: capture webcam image; capture webcam video; get graphical
+    window text).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1125
+  mbc:
+  - E1010
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 4
+  capa_rules_sample:
+  - capture webcam image
+  - capture webcam video
+  - get graphical window text
+  - power down monitor
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: VirtualAllocEx
+  dlls:
+  - kernel32
+  category: process_injection
+  description: Aloca memória em outro processo.
+  description_source: curated
+  params:
+  - hProcess
+  - dwSize
+  - flProtect
+  attack:
+  - T1055
+  mbc:
+  - C0007
+  - E1055
+  watch: Sequência com WriteProcessMemory + CreateRemoteThread/QueueUserAPC no mesmo handle.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - allocate memory
+  - inject shellcode using thread pool work insertion with TP_IO
+  - inject shellcode using thread pool work insertion with TP_TIMER
+  - inject shellcode using thread pool work insertion with TP_WORK
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WaitForSingleObject
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 4 regra(s) capa (ex.: check mutex on Windows; create TCP socket via raw AFD driver;
+    delay execution).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - B0003.003
+  - C0001.011
+  - C0043
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - check mutex on Windows
+  - create TCP socket via raw AFD driver
+  - delay execution
+  - execute shellcode via CreateThreadpoolWait
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: WriteFile
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Grava em arquivo/pipe/dispositivo.
+  description_source: curated
+  params:
+  - hFile
+  - lpBuffer
+  attack:
+  - T1059.003
+  - T1561.002
+  mbc:
+  - B0022.001
+  - C0003.004
+  - C0052
+  - F0014
+  watch: Payload gravado (dropper) ou dados coletados.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - create reverse shell
+  - overwrite Master Boot Record (MBR)
+  - write file on Windows
+  - write pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WriteProcessMemory
+  dlls:
+  - kernel32
+  category: process_injection
+  description: Escreve bytes na memória de outro processo.
+  description_source: curated
+  params:
+  - hProcess
+  - lpBaseAddress
+  - lpBuffer
+  attack:
+  - T1055
+  mbc:
+  - E1055
+  watch: Conteúdo escrito (PE/shellcode) e processo alvo.
+  capa_rules_count: 4
+  capa_rules_sample:
+  - inject shellcode using thread pool work insertion with TP_IO
+  - inject shellcode using thread pool work insertion with TP_TIMER
+  - inject shellcode using thread pool work insertion with TP_WORK
+  - write process memory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: BCryptCloseAlgorithmProvider
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 3 regra(s) capa (ex.: encrypt or decrypt data via BCrypt; generate random numbers
+    via WinAPI; hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0021.003
+  - C0027
+  - C0029
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  - generate random numbers via WinAPI
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptOpenAlgorithmProvider
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 3 regra(s) capa (ex.: encrypt or decrypt data via BCrypt; generate random numbers
+    via WinAPI; hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0021.003
+  - C0027
+  - C0029
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  - generate random numbers via WinAPI
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CallNamedPipe
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 3 regra(s) capa (ex.: connect pipe; read pipe; write pipe).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003.002
+  - C0003.003
+  - C0003.004
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - connect pipe
+  - read pipe
+  - write pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ControlService
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 3 regra(s) capa (ex.: continue service; pause service; stop service).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1489
+  - T1543.003
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - continue service
+  - pause service
+  - stop service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ControlServiceEx
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 3 regra(s) capa (ex.: continue service; pause service; stop service).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1489
+  - T1543.003
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - continue service
+  - pause service
+  - stop service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateProcessAsUser
+  dlls:
+  - advapi32
+  category: process
+  description: 'API da categoria ''process'' referenciada por 3 regra(s) capa (ex.: create a process with modified I/O handles and window; create
+    process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - create a process with modified I/O handles and window
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateProcessInternal
+  dlls:
+  - kernel32
+  category: process
+  description: 'API da categoria ''process'' referenciada por 3 regra(s) capa (ex.: create a process with modified I/O handles and window; create
+    process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - create a process with modified I/O handles and window
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateService
+  dlls:
+  - advapi32
+  category: service
+  description: Cria um serviço do Windows.
+  description_source: curated
+  params:
+  - lpServiceName
+  - lpBinaryPathName
+  - dwStartType
+  attack:
+  - T1543.003
+  - T1569.002
+  mbc: []
+  watch: Binário e tipo de início (persistência/driver).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - create service
+  - get service handle
+  - persist via Windows service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CreateToolhelp32Snapshot
+  dlls:
+  - kernel32
+  category: process
+  description: Tira um snapshot de processos/threads/módulos.
+  description_source: curated
+  params:
+  - dwFlags
+  - th32ProcessID
+  attack:
+  - T1057
+  - T1518
+  mbc:
+  - C0064
+  watch: Enumeração para achar alvo de injeção ou ferramentas de análise.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - enumerate process modules
+  - enumerate processes
+  - enumerate threads
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CryptDeriveKey
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 3 regra(s) capa (ex.: encrypt data using AES via WinAPI; encrypt data using DES via
+    WinAPI; encrypt data using RC4 via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027.001
+  - C0027.004
+  - C0027.009
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - encrypt data using AES via WinAPI
+  - encrypt data using DES via WinAPI
+  - encrypt data using RC4 via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumWindows
+  dlls: []
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 3 regra(s) capa (ex.: check for minimum number of windows on screen; enumerate
+    gui resources; execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1010
+  - T1497.001
+  - T1620
+  mbc:
+  - F0015.006
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check for minimum number of windows on screen
+  - enumerate gui resources
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetAdaptersAddresses
+  dlls:
+  - iphlpapi
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 3 regra(s) capa (ex.: check for Windows sandbox via dns suffix; get MAC address
+    on Windows; get local IPv4 addresses).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  - T1082
+  - T1497.001
+  mbc:
+  - B0009
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check for Windows sandbox via dns suffix
+  - get MAC address on Windows
+  - get local IPv4 addresses
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetAdaptersInfo
+  dlls:
+  - iphlpapi
+  category: host
+  description: 'API da categoria ''host'' referenciada por 3 regra(s) capa (ex.: get MAC address on Windows; get local IPv4 addresses; get networking
+    interfaces).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  - T1082
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - get MAC address on Windows
+  - get local IPv4 addresses
+  - get networking interfaces
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetAsyncKeyState
+  dlls:
+  - user32
+  category: collection
+  description: Lê o estado de uma tecla.
+  description_source: curated
+  params:
+  - vKey
+  attack:
+  - T1056.001
+  - T1497.002
+  mbc:
+  - B0009.012
+  - F0002.002
+  watch: 'Polling em laço: keylogging (ou hotkeys de cheat).'
+  capa_rules_count: 3
+  capa_rules_sample:
+  - detect mouse movement via activity checks on Windows
+  - log keystrokes
+  - log keystrokes via polling
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetFileAttributes
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 3 regra(s) capa (ex.: check for windows sandbox via subdirectory; check if file
+    exists; get file attributes).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1083
+  - T1497.001
+  mbc:
+  - B0009
+  - C0049
+  - E1083
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check for windows sandbox via subdirectory
+  - check if file exists
+  - get file attributes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetKeyState
+  dlls:
+  - user32
+  category: collection
+  description: Lê o estado de uma tecla na fila da thread.
+  description_source: curated
+  params:
+  - nVirtKey
+  attack:
+  - T1056.001
+  - T1497.002
+  mbc:
+  - B0009.012
+  - F0002.002
+  watch: Keylogging.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - detect mouse movement via activity checks on Windows
+  - log keystrokes
+  - log keystrokes via polling
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetLastError
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 3 regra(s) capa (ex.: check for OutputDebugString error; check if file exists;
+    check mutex on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1083
+  mbc:
+  - B0001.016
+  - C0043
+  - E1083
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check for OutputDebugString error
+  - check if file exists
+  - check mutex on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: InternetConnect
+  dlls:
+  - wininet
+  category: network
+  description: Conecta a um servidor HTTP/FTP.
+  description_source: curated
+  params:
+  - lpszServerName
+  - nServerPort
+  attack:
+  - T1071.001
+  mbc:
+  - C0002.003
+  - C0002.009
+  - C0004.001
+  - C0004.002
+  watch: Host/porta do C2.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - connect to HTTP server
+  - send HTTP request
+  - send file using FTP
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: LoadLibrary
+  dlls: []
+  category: dynamic_linking
+  description: Carrega uma DLL em runtime.
+  description_source: curated
+  params:
+  - lpLibFileName
+  attack: []
+  mbc: []
+  watch: DLLs carregadas por nome montado/cifrado.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - compiled with perl2exe
+  - load ntoskrnl
+  - resolve function by parsing PE exports
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: MapViewOfFile
+  dlls:
+  - kernel32
+  category: code_loading
+  description: Mapeia uma seção na memória.
+  description_source: curated
+  params:
+  - hFileMappingObject
+  attack:
+  - T1055
+  - T1055.004
+  mbc:
+  - C0051
+  - E1055
+  watch: Visão executável (injeção/loader).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - inject APC
+  - inject shellcode using a file mapping object
+  - read file via mapping
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NtQueryInformationProcess
+  dlls: []
+  category: anti_analysis
+  description: Consulta informações internas de processo.
+  description_source: curated
+  params:
+  - ProcessInformationClass
+  attack:
+  - T1622
+  mbc:
+  - B0001.012
+  watch: 'Classes 7/0x1E/0x1F (debug port/object/flags): anti-debug.'
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check ProcessDebugFlags
+  - check ProcessDebugPort
+  - check for process debug object
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NtQuerySystemInformationEx
+  dlls: []
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 3 regra(s) capa (ex.: check SystemKernelDebuggerInformation; enumerate processes
+    via NtQuerySystemInformation; get system information on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  - T1082
+  - T1518
+  mbc:
+  - B0001
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check SystemKernelDebuggerInformation
+  - enumerate processes via NtQuerySystemInformation
+  - get system information on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: PostMessage
+  dlls: []
+  category: hardware
+  description: 'API da categoria ''hardware'' referenciada por 3 regra(s) capa (ex.: inject shellcode using extra window memory; inject shellcode
+    using window subclass procedure; simulate CTRL ALT DEL).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055
+  - T1055.011
+  mbc:
+  - C0057.001
+  - E1055
+  watch: Coleta de identificadores de hardware (fingerprinting/HWID).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - inject shellcode using extra window memory
+  - inject shellcode using window subclass procedure
+  - simulate CTRL ALT DEL
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SHFileOperation
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 3 regra(s) capa (ex.: copy file; delete file; move file).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0045
+  - C0047
+  - C0063
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - copy file
+  - delete file
+  - move file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SHGetFolderLocation
+  dlls:
+  - shell32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 3 regra(s) capa (ex.: get Program Files directory; get common file path; get
+    startup folder).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1083
+  - T1547.001
+  mbc:
+  - E1083
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - get Program Files directory
+  - get common file path
+  - get startup folder
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SHGetFolderPath
+  dlls:
+  - shell32
+  category: filesystem
+  description: Obtém pasta especial (AppData, Startup...).
+  description_source: curated
+  params:
+  - csidl
+  attack:
+  - T1083
+  - T1547.001
+  mbc:
+  - E1083
+  watch: CSIDL de AppData/Startup (credenciais, persistência).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - get Program Files directory
+  - get common file path
+  - get startup folder
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: SHGetSpecialFolderLocation
+  dlls:
+  - shell32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 3 regra(s) capa (ex.: get Program Files directory; get common file path; get
+    startup folder).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1083
+  - T1547.001
+  mbc:
+  - E1083
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - get Program Files directory
+  - get common file path
+  - get startup folder
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SHGetSpecialFolderPath
+  dlls:
+  - shell32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 3 regra(s) capa (ex.: get Program Files directory; get common file path; get
+    startup folder).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1083
+  - T1547.001
+  mbc:
+  - E1083
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - get Program Files directory
+  - get common file path
+  - get startup folder
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SetWindowsHookEx
+  dlls:
+  - user32
+  category: collection
+  description: Instala um hook de mensagens/teclado/mouse.
+  description_source: curated
+  params:
+  - idHook
+  - lpfn
+  - dwThreadId
+  attack:
+  - T1056.001
+  mbc: []
+  watch: idHook=13 (WH_KEYBOARD_LL) indica keylogger; dwThreadId=0 = global.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - log keystrokes
+  - set application hook
+  - set global application hook
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: Sleep
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: Suspende a thread por um intervalo.
+  description_source: curated
+  params:
+  - dwMilliseconds
+  attack:
+  - T1497.002
+  - T1497.003
+  mbc:
+  - B0003.003
+  - B0009.012
+  watch: Esperas longas para driblar sandbox.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check for foreground window switch
+  - delay execution
+  - detect mouse movement via activity checks on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: VirtualProtect
+  dlls:
+  - kernel32
+  category: code_loading
+  description: Muda a proteção de páginas do processo atual.
+  description_source: curated
+  params:
+  - lpAddress
+  - flNewProtect
+  attack:
+  - T1055
+  mbc:
+  - C0008
+  watch: 'Transição para executável após escrita: desempacotamento ou patch em memória.'
+  capa_rules_count: 3
+  capa_rules_sample:
+  - change memory protection
+  - destroy software breakpoint capability
+  - patch process command line
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WSASocket
+  dlls:
+  - ws2_32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 3 regra(s) capa (ex.: create TCP socket; create UDP socket; create raw socket).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0001.003
+  - C0001.010
+  - C0001.011
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - create TCP socket
+  - create UDP socket
+  - create raw socket
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ZwQuerySystemInformation
+  dlls: []
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 3 regra(s) capa (ex.: check SystemKernelDebuggerInformation; enumerate processes
+    via NtQuerySystemInformation; get system information on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  - T1082
+  - T1518
+  mbc:
+  - B0001
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check SystemKernelDebuggerInformation
+  - enumerate processes via NtQuerySystemInformation
+  - get system information on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ZwQuerySystemInformationEx
+  dlls: []
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 3 regra(s) capa (ex.: check SystemKernelDebuggerInformation; enumerate processes
+    via NtQuerySystemInformation; get system information on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  - T1082
+  - T1518
+  mbc:
+  - B0001
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 3
+  capa_rules_sample:
+  - check SystemKernelDebuggerInformation
+  - enumerate processes via NtQuerySystemInformation
+  - get system information on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: setsockopt
+  dlls:
+  - ws2_32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 3 regra(s) capa (ex.: attach BPF to socket on Linux; connect socket; set socket
+    configuration).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1205.002
+  mbc:
+  - C0001.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 3
+  capa_rules_sample:
+  - attach BPF to socket on Linux
+  - connect socket
+  - set socket configuration
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AcquireCredentialsHandle
+  dlls:
+  - secur32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 2 regra(s) capa (ex.: get inbound credentials handle via CredSSP; get outbound credentials
+    handle via CredSSP).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc: []
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get inbound credentials handle via CredSSP
+  - get outbound credentials handle via CredSSP
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ClearEventLog
+  dlls:
+  - advapi32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: access the Windows event log; clear Windows event logs).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070.001
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - access the Windows event log
+  - clear Windows event logs
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CloseHandle
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: check for protected handle exception; enumerate process
+    modules).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  mbc:
+  - B0001.024
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for protected handle exception
+  - enumerate process modules
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CopyFile2
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: copy file; execute shellcode via CopyFile2).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0045
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - copy file
+  - execute shellcode via CopyFile2
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateEvent
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: create TCP socket via raw AFD driver; execute shellcode via
+    CreateThreadpoolWait).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0001.011
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create TCP socket via raw AFD driver
+  - execute shellcode via CreateThreadpoolWait
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateFileMapping
+  dlls:
+  - kernel32
+  category: code_loading
+  description: Cria seção de memória compartilhada.
+  description_source: curated
+  params:
+  - flProtect
+  attack:
+  - T1055
+  mbc:
+  - C0051
+  - E1055
+  watch: Mapeamento executável (injeção via seção).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - inject shellcode using a file mapping object
+  - read file via mapping
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CreateLogFile
+  dlls:
+  - clfsw32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 2 regra(s) capa (ex.: append data to CLFS log container; read data from CLFS log container).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - append data to CLFS log container
+  - read data from CLFS log container
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateLogMarshallingArea
+  dlls:
+  - clfsw32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 2 regra(s) capa (ex.: append data to CLFS log container; read data from CLFS log container).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - append data to CLFS log container
+  - read data from CLFS log container
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptHashData
+  dlls:
+  - advapi32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 2 regra(s) capa (ex.: hash data using SHA1 via WinCrypt; hash data via WinCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - hash data using SHA1 via WinCrypt
+  - hash data via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptStringToBinary
+  dlls:
+  - crypt32
+  category: encoding
+  description: Converte texto (Base64/hex) em binário.
+  description_source: curated
+  params:
+  - pszString
+  - dwFlags
+  attack:
+  - T1140
+  mbc:
+  - C0028.001
+  watch: Strings Base64 decodificadas em runtime (config, payload).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - decode data using Base64 via WinAPI
+  - import public key
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: DeleteFile
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Apaga um arquivo.
+  description_source: curated
+  params:
+  - lpFileName
+  attack:
+  - T1070.004
+  - T1553.005
+  mbc:
+  - C0047
+  watch: Autoexclusão/limpeza.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - bypass Mark of the Web
+  - delete file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: DeviceIoControl
+  dlls: []
+  category: driver
+  description: Envia um IOCTL a um driver.
+  description_source: curated
+  params:
+  - hDevice
+  - dwIoControlCode
+  - lpInBuffer
+  attack:
+  - T1068
+  mbc:
+  - C0001.003
+  watch: Driver alvo e códigos IOCTL (BYOVD, leitura de memória de kernel).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create VMCI socket
+  - interact with driver via IOCTL
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: EnumDesktops
+  dlls: []
+  category: gui
+  description: 'API da categoria ''gui'' referenciada por 2 regra(s) capa (ex.: enumerate gui resources; execute shellcode via Windows callback
+    function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1010
+  - T1620
+  mbc:
+  - F0015.006
+  watch: Hooks/janelas ocultas podem indicar keylogging ou overlay.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - enumerate gui resources
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumResourceTypes
+  dlls: []
+  category: gui
+  description: 'API da categoria ''gui'' referenciada por 2 regra(s) capa (ex.: enumerate gui resources; execute shellcode via Windows callback
+    function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1010
+  - T1620
+  mbc:
+  - F0015.006
+  watch: Hooks/janelas ocultas podem indicar keylogging ou overlay.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - enumerate gui resources
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumWindowStations
+  dlls: []
+  category: gui
+  description: 'API da categoria ''gui'' referenciada por 2 regra(s) capa (ex.: enumerate gui resources; execute shellcode via Windows callback
+    function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1010
+  - T1620
+  mbc:
+  - F0015.006
+  watch: Hooks/janelas ocultas podem indicar keylogging ou overlay.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - enumerate gui resources
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EvtClearLog
+  dlls:
+  - wevtapi
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: clear Windows event logs; clear Windows event logs remotely).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070.001
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - clear Windows event logs
+  - clear Windows event logs remotely
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EvtOpenSession
+  dlls:
+  - wevtapi
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: clear Windows event logs; clear Windows event logs remotely).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070.001
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - clear Windows event logs
+  - clear Windows event logs remotely
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: FtpSetCurrentDirectory
+  dlls:
+  - wininet
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: communicate using FTP; send file using FTP).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0004.001
+  - C0004.002
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - communicate using FTP
+  - send file using FTP
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetClipboardData
+  dlls:
+  - user32
+  category: collection
+  description: Lê dados da área de transferência.
+  description_source: curated
+  params:
+  - uFormat
+  attack:
+  - T1115
+  mbc: []
+  watch: Clipper de carteiras cripto.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - list drag and drop files
+  - read clipboard data
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetDC
+  dlls:
+  - user32
+  category: collection
+  description: Obtém o device context de janela/tela.
+  description_source: curated
+  params:
+  - hWnd
+  attack:
+  - T1113
+  - T1620
+  mbc:
+  - F0015.006
+  watch: hWnd NULL = tela inteira (screenshot).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - capture screenshot
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetKeyNameText
+  dlls:
+  - user32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 2 regra(s) capa (ex.: log keystrokes; log keystrokes via polling).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc:
+  - F0002.002
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - log keystrokes
+  - log keystrokes via polling
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetLocaleInfo
+  dlls:
+  - kernel32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 2 regra(s) capa (ex.: get geographical location; get keyboard layout).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1614
+  - T1614.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get geographical location
+  - get keyboard layout
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetMailslotInfo
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: create mailslot; read from mailslot).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create mailslot
+  - read from mailslot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetModuleHandleEx
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: inject dll; overwrite DLL .text section to remove hooks).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055.001
+  - T1562.001
+  mbc:
+  - F0004
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - inject dll
+  - overwrite DLL .text section to remove hooks
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetNativeSystemInfo
+  dlls:
+  - kernel32
+  category: hardware
+  description: 'API da categoria ''hardware'' referenciada por 2 regra(s) capa (ex.: get number of processors; get system information on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1082
+  mbc: []
+  watch: Coleta de identificadores de hardware (fingerprinting/HWID).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get number of processors
+  - get system information on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetSystemDirectory
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: execute shell command and capture output; get common file
+    path).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1059.003
+  - T1083
+  mbc:
+  - E1083
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - execute shell command and capture output
+  - get common file path
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetSystemInfo
+  dlls:
+  - kernel32
+  category: system_info
+  description: Obtém informações de CPU/memória.
+  description_source: curated
+  params: []
+  attack:
+  - T1082
+  mbc: []
+  watch: Checagem de VM (poucos núcleos).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get number of processors
+  - get system information on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetThreadContext
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: check for hardware breakpoints; hijack thread execution).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055.003
+  - T1620
+  mbc:
+  - B0001.005
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for hardware breakpoints
+  - hijack thread execution
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetUserName
+  dlls:
+  - advapi32
+  category: system_info
+  description: Obtém o nome do usuário.
+  description_source: curated
+  params: []
+  attack:
+  - T1033
+  - T1087
+  - T1134.001
+  mbc: []
+  watch: Fingerprint enviado ao C2.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get session user name
+  - impersonate user
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetUserNameEx
+  dlls:
+  - advapi32
+  - secur32
+  category: session
+  description: 'API da categoria ''session'' referenciada por 2 regra(s) capa (ex.: get session user name; impersonate user).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1033
+  - T1087
+  - T1134.001
+  mbc: []
+  watch: Enumeração de usuários/sessões e troca de contexto de segurança.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get session user name
+  - impersonate user
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: GetWindowsDirectory
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: check for microsoft office emulation; get common file
+    path).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1083
+  - T1497.001
+  mbc:
+  - B0007.005
+  - E1083
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for microsoft office emulation
+  - get common file path
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: InternetOpen
+  dlls:
+  - wininet
+  category: network
+  description: Inicializa o WinINet.
+  description_source: curated
+  params:
+  - lpszAgent
+  attack:
+  - T1016
+  - T1071.001
+  mbc:
+  - C0002.012
+  watch: User-Agent usado (IOC).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - capture public ip
+  - create HTTP request
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: InternetOpenUrl
+  dlls:
+  - wininet
+  category: network
+  description: Abre uma URL HTTP/FTP.
+  description_source: curated
+  params:
+  - lpszUrl
+  - lpszHeaders
+  attack:
+  - T1016
+  - T1071.001
+  - T1105
+  mbc:
+  - C0002.004
+  watch: URL e cabeçalhos (C2/download).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - capture public ip
+  - connect to URL
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: InternetReadFile
+  dlls:
+  - wininet
+  category: network
+  description: Lê a resposta de uma requisição WinINet.
+  description_source: curated
+  params:
+  - hFile
+  - lpBuffer
+  attack:
+  - T1016
+  - T1105
+  mbc:
+  - C0002.017
+  watch: Destino do conteúdo baixado (payload/config).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - capture public ip
+  - read data from Internet
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: MoveFileEx
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Move/renomeia arquivo, inclusive no reboot.
+  description_source: curated
+  params:
+  - lpExistingFileName
+  - dwFlags
+  attack: []
+  mbc:
+  - C0047
+  - C0063
+  watch: MOVEFILE_DELAY_UNTIL_REBOOT (persistência/limpeza).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - delete file
+  - move file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NtCreateFile
+  dlls: []
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: create TCP socket via raw AFD driver; create or open file).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0001.011
+  - C0016
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create TCP socket via raw AFD driver
+  - create or open file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtCreateProcessEx
+  dlls:
+  - ntdll
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtCreateSection
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 2 regra(s) capa (ex.: create or open section object; process ghostly hollowing).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create or open section object
+  - process ghostly hollowing
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtCreateThreadEx
+  dlls:
+  - ntdll
+  category: process_injection
+  description: Variante nativa de criação de thread (local ou remota).
+  description_source: curated
+  params:
+  - ProcessHandle
+  - StartRoutine
+  attack:
+  - T1055
+  - T1622
+  mbc:
+  - B0002
+  - C0038
+  watch: Uso direto da API nativa para evitar hooks.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create thread
+  - create thread bypassing process freeze
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NtCreateUserProcess
+  dlls:
+  - ntdll
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtMapViewOfSection
+  dlls: []
+  category: process_injection
+  description: Mapeia seção em um processo (API nativa).
+  description_source: curated
+  params:
+  - ProcessHandle
+  - Win32Protect
+  attack:
+  - T1055
+  mbc:
+  - C0007
+  watch: Injeção via seção compartilhada.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - allocate memory
+  - map section object
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NtOpenFile
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 2 regra(s) capa (ex.: create or open file; process ghostly hollowing).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0016
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create or open file
+  - process ghostly hollowing
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtSetInformationFile
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: process ghostly hollowing; set file attributes).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1222
+  mbc:
+  - C0050
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - process ghostly hollowing
+  - set file attributes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtSuspendThread
+  dlls:
+  - ntdll
+  category: thread
+  description: 'API da categoria ''thread'' referenciada por 2 regra(s) capa (ex.: check thread suspend count exceeded; suspend thread).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1622
+  mbc:
+  - B0001
+  - C0055
+  watch: Veja a rotina de início da thread e quem a cria.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check thread suspend count exceeded
+  - suspend thread
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: NtWriteFile
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: process ghostly hollowing; write file on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0052
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - process ghostly hollowing
+  - write file on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: OpenEventLog
+  dlls:
+  - advapi32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: access the Windows event log; clear Windows event logs).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070.001
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - access the Windows event log
+  - clear Windows event logs
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: OpenInputDesktop
+  dlls: []
+  category: hardware
+  description: 'API da categoria ''hardware'' referenciada por 2 regra(s) capa (ex.: migrate process to active window station; simulate CTRL ALT
+    DEL).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0057.001
+  watch: Coleta de identificadores de hardware (fingerprinting/HWID).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - migrate process to active window station
+  - simulate CTRL ALT DEL
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: OpenService
+  dlls:
+  - advapi32
+  category: persistence
+  description: 'API da categoria ''persistence'' referenciada por 2 regra(s) capa (ex.: get service handle; persist via Windows service).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1543.003
+  - T1569.002
+  mbc: []
+  watch: Recupere o mecanismo e o caminho persistido.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get service handle
+  - persist via Windows service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: OutputDebugString
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: Envia texto ao depurador.
+  description_source: curated
+  params:
+  - lpOutputString
+  attack: []
+  mbc:
+  - B0001.016
+  watch: Truques anti-debug baseados em erro/tempo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for OutputDebugString error
+  - print debug messages
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: PeekNamedPipe
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: create reverse shell; read pipe).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1059.003
+  mbc:
+  - B0022.001
+  - C0003.003
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create reverse shell
+  - read pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ReadFileEx
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: read file on Windows; read from mailslot).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003
+  - C0051
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - read file on Windows
+  - read from mailslot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ReadProcessMemory
+  dlls:
+  - kernel32
+  category: process
+  description: Lê memória de outro processo.
+  description_source: curated
+  params:
+  - hProcess
+  - lpBaseAddress
+  attack:
+  - T1055
+  mbc: []
+  watch: Leitura de LSASS/navegadores ou de jogos (cheats externos).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - patch process command line
+  - read process memory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RegEnumValue
+  dlls:
+  - advapi32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: check for Windows sandbox via registry; query or enumerate
+    registry value).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1012
+  - T1497.001
+  mbc:
+  - B0009
+  - C0036.006
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for Windows sandbox via registry
+  - query or enumerate registry value
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: RegOpenKeyEx
+  dlls:
+  - advapi32
+  category: registry
+  description: Abre chave do registro.
+  description_source: curated
+  params:
+  - hKey
+  - lpSubKey
+  attack:
+  - T1012
+  - T1497.001
+  mbc:
+  - B0009
+  - C0036.003
+  - C0036.004
+  watch: Leitura de configuração/fingerprinting.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for Windows sandbox via registry
+  - create or open registry key
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RmStartSession
+  dlls:
+  - rstrtmgr
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create Restart Manager session; enumerate processes that use
+    resource).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create Restart Manager session
+  - enumerate processes that use resource
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: RtlAdjustPrivilege
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: acquire debug privileges; acquire load driver privileges).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1134
+  mbc: []
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - acquire debug privileges
+  - acquire load driver privileges
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: RtlCreateUserProcess
+  dlls:
+  - ntdll
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SHEmptyRecycleBin
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 2 regra(s) capa (ex.: empty recycle bin quietly; empty the recycle bin).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - empty recycle bin quietly
+  - empty the recycle bin
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SendNotifyMessage
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 2 regra(s) capa (ex.: inject shellcode using extra window memory; inject
+    shellcode using window subclass procedure).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055
+  - T1055.011
+  mbc:
+  - E1055
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - inject shellcode using extra window memory
+  - inject shellcode using window subclass procedure
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SetCurrentDirectory
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: execute shell command and capture output; set current directory).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1059.003
+  mbc: []
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - execute shell command and capture output
+  - set current directory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: SetWindowLongPtr
+  dlls: []
+  category: gui
+  description: 'API da categoria ''gui'' referenciada por 2 regra(s) capa (ex.: hide graphical window from taskbar; inject shellcode using extra
+    window memory).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055.011
+  - T1564.003
+  mbc:
+  - E1055
+  watch: Hooks/janelas ocultas podem indicar keylogging ou overlay.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - hide graphical window from taskbar
+  - inject shellcode using extra window memory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ShellExecuteEx
+  dlls:
+  - shell32
+  category: process
+  description: Versão estendida do ShellExecute.
+  description_source: curated
+  params:
+  - lpVerb
+  - lpFile
+  attack:
+  - T1106
+  - T1548.002
+  mbc:
+  - C0017
+  watch: Verbo 'runas' e ocultação da janela.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - bypass UAC via token manipulation
+  - create process on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: StartService
+  dlls:
+  - advapi32
+  category: service
+  description: Inicia um serviço.
+  description_source: curated
+  params:
+  - hService
+  attack:
+  - T1543.003
+  - T1569.002
+  mbc: []
+  watch: Carga de driver/serviço recém-criado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - persist via Windows service
+  - start service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: TerminateProcess
+  dlls:
+  - kernel32
+  category: process
+  description: Encerra um processo.
+  description_source: curated
+  params:
+  - hProcess
+  attack:
+  - T1548.002
+  mbc:
+  - C0018
+  watch: Encerramento de AV/ferramentas ou de si mesmo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - bypass UAC via AppInfo ALPC
+  - terminate process
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: TransactNamedPipe
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: read pipe; write pipe).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003.003
+  - C0003.004
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - read pipe
+  - write pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: UpdateProcThreadAttribute
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: protect spawned processes with mitigation policies;
+    spoof parent PID).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1134.004
+  - T1562.001
+  mbc:
+  - F0004.005
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - protect spawned processes with mitigation policies
+  - spoof parent PID
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: UuidFromString
+  dlls: []
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 2 regra(s) capa (ex.: check for Windows sandbox via genuine state; decode
+    PE stored as UUID).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1497.001
+  mbc:
+  - B0009
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - check for Windows sandbox via genuine state
+  - decode PE stored as UUID
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: WSAIoctl
+  dlls:
+  - ws2_32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: connect socket; obtain TransmitPackets callback function via
+    WSAIoctl).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0001.014
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - connect socket
+  - obtain TransmitPackets callback function via WSAIoctl
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: WTSFreeMemory
+  dlls:
+  - wtsapi32
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: enumerate processes on remote desktop session host; get session
+    information).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1033
+  - T1057
+  mbc: []
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - enumerate processes on remote desktop session host
+  - get session information
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: WTSQuerySessionInformation
+  dlls:
+  - wtsapi32
+  category: session
+  description: 'API da categoria ''session'' referenciada por 2 regra(s) capa (ex.: get session information; get session user name).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1033
+  - T1087
+  mbc: []
+  watch: Enumeração de usuários/sessões e troca de contexto de segurança.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get session information
+  - get session user name
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: WinHttpOpenRequest
+  dlls:
+  - winhttp
+  category: network
+  description: Cria requisição WinHTTP.
+  description_source: curated
+  params:
+  - pwszVerb
+  - pwszObjectName
+  attack:
+  - T1071.001
+  mbc:
+  - C0002.003
+  - C0002.012
+  watch: Verbo e caminho.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - prepare HTTP request
+  - send HTTP request
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: ZwCreateProcessEx
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ZwCreateUserProcess
+  dlls:
+  - ntdll
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create process on Windows; create process suspended).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0017
+  - C0017.003
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create process on Windows
+  - create process suspended
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ZwMapViewOfSection
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: allocate memory; map section object).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0007
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - allocate memory
+  - map section object
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ZwSetInformationFile
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: inject shellcode using thread pool work insertion with
+    TP_IO; set file attributes).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055
+  - T1222
+  mbc:
+  - C0050
+  - E1055
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - inject shellcode using thread pool work insertion with TP_IO
+  - set file attributes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: capCreateCaptureWindow
+  dlls: []
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 2 regra(s) capa (ex.: capture webcam image; capture webcam video).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1125
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - capture webcam image
+  - capture webcam video
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: dlsym
+  dlls: []
+  category: dynamic_linking
+  description: 'API da categoria ''dynamic_linking'' referenciada por 2 regra(s) capa (ex.: hook routines via dlsym RTLD_NEXT; link function at
+    runtime on Linux).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1129
+  mbc: []
+  watch: Recupere os nomes passados (strings/hashes) para mapear imports ocultos.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - hook routines via dlsym RTLD_NEXT
+  - link function at runtime on Linux
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: fread
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: read file on Linux; read file on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0051
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - read file on Linux
+  - read file on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: fwrite
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 2 regra(s) capa (ex.: write file on Linux; write file on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0052
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - write file on Linux
+  - write file on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: getenv
+  dlls:
+  - msvcr90
+  - msvcrt
+  category: host
+  description: 'API da categoria ''host'' referenciada por 2 regra(s) capa (ex.: compiled with py2exe; query environment variable).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1082
+  mbc:
+  - E1082
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - compiled with py2exe
+  - query environment variable
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: getpwuid
+  dlls: []
+  category: session
+  description: 'API da categoria ''session'' referenciada por 2 regra(s) capa (ex.: get current user on Linux; get password database entry on
+    Linux).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1033
+  mbc: []
+  watch: Enumeração de usuários/sessões e troca de contexto de segurança.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get current user on Linux
+  - get password database entry on Linux
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: getsockname
+  dlls:
+  - ws2_32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 2 regra(s) capa (ex.: get local IPv4 addresses; get socket information).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  mbc: []
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get local IPv4 addresses
+  - get socket information
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: mciSendString
+  dlls:
+  - winmm
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 2 regra(s) capa (ex.: capture microphone audio; manipulate CD-ROM drive).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1123
+  mbc:
+  - B0042.001
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 2
+  capa_rules_sample:
+  - capture microphone audio
+  - manipulate CD-ROM drive
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: open
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: create or open file; get current process command line).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0016
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - create or open file
+  - get current process command line
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: read
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 2 regra(s) capa (ex.: get current process command line; read file on Linux).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0051
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 2
+  capa_rules_sample:
+  - get current process command line
+  - read file on Linux
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ADsOpenObject
+  dlls:
+  - activeds
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: enumerate domain computers via LDAP).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate domain computers via LDAP
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AddAtom
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 1 regra(s) capa (ex.: add value to global atom table).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - add value to global atom table
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AddClipboardFormatListener
+  dlls:
+  - user32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: monitor clipboard content).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1115
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - monitor clipboard content
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AddPropSheetPageProc
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AdjustTokenPrivileges
+  dlls:
+  - advapi32
+  category: session
+  description: Habilita/desabilita privilégios do token.
+  description_source: curated
+  params:
+  - TokenHandle
+  - NewState
+  attack:
+  - T1134
+  mbc: []
+  watch: SeDebugPrivilege (acesso a outros processos).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - modify access privileges
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: AllocateAndInitializeSid
+  dlls:
+  - advapi32
+  category: session
+  description: 'API da categoria ''session'' referenciada por 1 regra(s) capa (ex.: get token membership).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1033
+  mbc: []
+  watch: Enumeração de usuários/sessões e troca de contexto de segurança.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get token membership
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AttachThreadInput
+  dlls:
+  - user32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: log keystrokes).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - log keystrokes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: AttachVirtualDisk
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: read virtual disk).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0056
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - read virtual disk
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptCreateHash
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptDecrypt
+  dlls: []
+  category: crypto
+  description: Decifra um buffer com uma chave CNG (BCrypt).
+  description_source: curated
+  params:
+  - hKey
+  - pbInput
+  - pbIV
+  - pbOutput
+  attack:
+  - T1027
+  - T1140
+  mbc:
+  - C0027
+  - C0031
+  watch: Chave importada (BCryptImportKey/GenerateSymmetricKey) e IV; configuração cifrada.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: BCryptDestroyHash
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptDestroyKey
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt or decrypt data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptEncrypt
+  dlls: []
+  category: crypto
+  description: Cifra um buffer com uma chave CNG.
+  description_source: curated
+  params:
+  - hKey
+  - pbInput
+  - pbIV
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0031
+  watch: Dados cifrados antes de exfiltrar ou sobrescrever arquivos.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: BCryptFinishHash
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptGenRandom
+  dlls: []
+  category: data_manipulation
+  description: 'API da categoria ''data_manipulation'' referenciada por 1 regra(s) capa (ex.: generate random numbers via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0021.003
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - generate random numbers via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptGenerateKeyPair
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt or decrypt data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptGenerateSymmetricKey
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt or decrypt data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptHash
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptHashData
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: hash data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hash data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptImportKey
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt or decrypt data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BCryptImportKeyPair
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt or decrypt data via BCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  - C0031
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt or decrypt data via BCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BeginUpdateResource
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 1 regra(s) capa (ex.: impersonate file version information).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - impersonate file version information
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: BitBlt
+  dlls:
+  - gdi32
+  category: collection
+  description: Copia bits de um DC para outro.
+  description_source: curated
+  params:
+  - hdcDest
+  - hdcSrc
+  attack:
+  - T1113
+  mbc: []
+  watch: Captura de tela quando a origem é o DC da tela.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - capture screenshot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CLRCreateInstance
+  dlls:
+  - mscoree
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: load Windows Common Language Runtime).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load Windows Common Language Runtime
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CallNextHookEx
+  dlls: []
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: log keystrokes).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - log keystrokes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CallWindowProc
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CertEnumSystemStore
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CertEnumSystemStoreLocation
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ChangeServiceConfig
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 1 regra(s) capa (ex.: modify service).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1543.003
+  - T1569.002
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - modify service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ChangeServiceConfig2
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 1 regra(s) capa (ex.: modify service).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1543.003
+  - T1569.002
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - modify service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CheckRemoteDebuggerPresent
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: Verifica depurador em um processo.
+  description_source: curated
+  params:
+  - hProcess
+  attack:
+  - T1622
+  mbc:
+  - B0001.002
+  - B0001.031
+  watch: Desvio de fluxo/saída.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - check for debugger via API
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CheckTokenMembership
+  dlls:
+  - advapi32
+  category: session
+  description: 'API da categoria ''session'' referenciada por 1 regra(s) capa (ex.: get token membership).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1033
+  mbc: []
+  watch: Enumeração de usuários/sessões e troca de contexto de segurança.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get token membership
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CloseClipboard
+  dlls:
+  - user32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: open clipboard).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1115
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - open clipboard
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CoGetObject
+  dlls:
+  - ole32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: bypass UAC via ICMLuaUtil).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1548.002
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - bypass UAC via ICMLuaUtil
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CommandLineToArgv
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: accept command line arguments).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1059
+  mbc:
+  - E1059
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - accept command line arguments
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ConnectEx
+  dlls: []
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: connect socket).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - connect socket
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ConnectNamedPipe
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: connect pipe).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003.002
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - connect pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ContinueDebugEvent
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: bypass UAC via AppInfo ALPC).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1548.002
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - bypass UAC via AppInfo ALPC
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ConvertThreadToFiber
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows fibers).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows fibers
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CopyFile
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Copia um arquivo.
+  description_source: curated
+  params:
+  - lpExistingFileName
+  - lpNewFileName
+  attack: []
+  mbc:
+  - C0045
+  watch: Cópia de si mesmo para pastas de persistência.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - copy file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CopyFileEx
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: copy file).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0045
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - copy file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CopyFileTransacted
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: copy file).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0045
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - copy file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CorBindToCurrentRuntime
+  dlls:
+  - mscoree
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: load Windows Common Language Runtime).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load Windows Common Language Runtime
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CorBindToRuntime
+  dlls:
+  - mscoree
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: load Windows Common Language Runtime).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load Windows Common Language Runtime
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CorBindToRuntimeByCfg
+  dlls:
+  - mscoree
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: load Windows Common Language Runtime).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load Windows Common Language Runtime
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CorBindToRuntimeEx
+  dlls:
+  - mscoree
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: load Windows Common Language Runtime).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load Windows Common Language Runtime
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CorBindToRuntimeHost
+  dlls:
+  - mscoree
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: load Windows Common Language Runtime).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load Windows Common Language Runtime
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateCompatibleBitmap
+  dlls:
+  - gdi32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: capture screenshot).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1113
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - capture screenshot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateCompatibleDC
+  dlls:
+  - gdi32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: capture screenshot).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1113
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - capture screenshot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateDC
+  dlls:
+  - gdi32
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: capture screenshot).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1113
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - capture screenshot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateDesktop
+  dlls:
+  - user32
+  category: gui
+  description: 'API da categoria ''gui'' referenciada por 1 regra(s) capa (ex.: switch active desktop).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1622
+  mbc:
+  - B0002
+  watch: Hooks/janelas ocultas podem indicar keylogging ou overlay.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - switch active desktop
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateDirectory
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: create directory).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0046
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create directory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateDirectoryEx
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: create directory).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0046
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create directory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateDirectoryTransacted
+  dlls:
+  - kernel32
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: create directory).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0046
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create directory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateFiber
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows fibers).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows fibers
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateFile
+  dlls: []
+  category: filesystem
+  description: Abre/cria arquivo, pipe ou dispositivo.
+  description_source: curated
+  params:
+  - lpFileName
+  - dwDesiredAccess
+  - dwCreationDisposition
+  attack: []
+  mbc:
+  - C0016
+  watch: Caminhos de credenciais, \\.\ (dispositivos) e pipes.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create or open file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CreateFileEx
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: create or open file).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0016
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create or open file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateIpForwardEntry
+  dlls:
+  - iphlpapi
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: create routing table entry).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create routing table entry
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateMailslot
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: create mailslot).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create mailslot
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateMutex
+  dlls:
+  - kernel32
+  category: host
+  description: Cria/abre um mutex nomeado.
+  description_source: curated
+  params:
+  - lpName
+  attack: []
+  mbc:
+  - C0042
+  watch: Nome do mutex é bom IOC (instância única).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create or open mutex on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CreateMutexEx
+  dlls:
+  - kernel32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: create or open mutex on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0042
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create or open mutex on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateNamedPipe
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: create pipe).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreatePipe
+  dlls:
+  - kernel32
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: create pipe).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0003.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create pipe
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateProcessWithLogonW
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: bypass UAC via token manipulation).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1548.002
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - bypass UAC via token manipulation
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateRemoteThread
+  dlls:
+  - kernel32
+  category: process_injection
+  description: Inicia uma thread em outro processo.
+  description_source: curated
+  params:
+  - hProcess
+  - lpStartAddress
+  attack:
+  - T1055
+  mbc:
+  - C0038
+  watch: Endereço inicial apontando para memória escrita antes (injeção clássica).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create thread
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CreateRemoteThreadEx
+  dlls:
+  - kernel32
+  category: thread
+  description: 'API da categoria ''thread'' referenciada por 1 regra(s) capa (ex.: create thread).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0038
+  watch: Veja a rotina de início da thread e quem a cria.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create thread
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateThread
+  dlls:
+  - kernel32
+  category: thread
+  description: 'API da categoria ''thread'' referenciada por 1 regra(s) capa (ex.: create thread).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0038
+  watch: Veja a rotina de início da thread e quem a cria.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create thread
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateThreadpoolIo
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 1 regra(s) capa (ex.: inject shellcode using thread pool work insertion
+    with TP_IO).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055
+  mbc:
+  - E1055
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - inject shellcode using thread pool work insertion with TP_IO
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateThreadpoolTimer
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 1 regra(s) capa (ex.: inject shellcode using thread pool work insertion
+    with TP_TIMER).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055
+  mbc:
+  - E1055
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - inject shellcode using thread pool work insertion with TP_TIMER
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateThreadpoolWait
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via CreateThreadpoolWait).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via CreateThreadpoolWait
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateThreadpoolWork
+  dlls: []
+  category: process_injection
+  description: 'API da categoria ''process_injection'' referenciada por 1 regra(s) capa (ex.: inject shellcode using thread pool work insertion
+    with TP_WORK).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1055
+  mbc:
+  - E1055
+  watch: Correlacione alocação, escrita e execução remota no mesmo processo alvo (handle).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - inject shellcode using thread pool work insertion with TP_WORK
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CreateTimerQueueTimer
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CredEnumerate
+  dlls: []
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: acquire credentials from Windows Credential Manager).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1555.004
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - acquire credentials from Windows Credential Manager
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CredUIPromptForCredentials
+  dlls:
+  - credui
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: prompt user for credentials).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - prompt user for credentials
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CredUIPromptForWindowsCredentials
+  dlls:
+  - credui
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: prompt user for credentials).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - prompt user for credentials
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CredUnPackAuthenticationBuffer
+  dlls:
+  - credui
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: prompt user for credentials).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - prompt user for credentials
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptAquireContext
+  dlls: []
+  category: data_manipulation
+  description: 'API da categoria ''data_manipulation'' referenciada por 1 regra(s) capa (ex.: generate random numbers via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0021.003
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - generate random numbers via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptBinaryToString
+  dlls: []
+  category: encoding
+  description: 'API da categoria ''encoding'' referenciada por 1 regra(s) capa (ex.: encode data using Base64 via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc: []
+  watch: Identifique o alfabeto/tabela e decodifique as constantes referenciadas.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encode data using Base64 via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptDecodeObjectEx
+  dlls:
+  - crypt32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: import public key).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0028.001
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - import public key
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptDestroyHash
+  dlls:
+  - advapi32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: initialize hashing via WinCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - initialize hashing via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptEnumOIDInfo
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptGenRandom
+  dlls: []
+  category: data_manipulation
+  description: 'API da categoria ''data_manipulation'' referenciada por 1 regra(s) capa (ex.: generate random numbers via WinAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0021.003
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - generate random numbers via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptGetHashParam
+  dlls:
+  - advapi32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: hash data via WinCrypt).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0029
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hash data via WinCrypt
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptImportPublicKeyInfo
+  dlls:
+  - crypt32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: import public key).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0028.001
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - import public key
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptProtectData
+  dlls:
+  - crypt32
+  category: crypto
+  description: Cifra dados com DPAPI vinculados ao usuário/máquina.
+  description_source: curated
+  params:
+  - pDataIn
+  - pOptionalEntropy
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  watch: O que é protegido e onde é guardado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt data using DPAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CryptProtectMemory
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt data using DPAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt data using DPAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: CryptUnprotectData
+  dlls:
+  - crypt32
+  category: crypto
+  description: Decifra um blob protegido por DPAPI no contexto do usuário atual.
+  description_source: curated
+  params:
+  - pDataIn
+  - pOptionalEntropy
+  - pDataOut
+  attack:
+  - T1027
+  - T1555.003
+  mbc:
+  - C0027
+  watch: Origem do blob (Login Data/Cookies de navegadores, credenciais salvas) e destino do texto claro.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt data using DPAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: CryptUnprotectMemory
+  dlls: []
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt data using DPAPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc:
+  - C0027
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt data using DPAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DPA_Create
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DPA_EnumCallback
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DPA_SetPtr
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DSA_Create
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DSA_EnumCallback
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DSA_InsertItem
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DbgBreakPoint
+  dlls: []
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 1 regra(s) capa (ex.: destroy software breakpoint capability).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - destroy software breakpoint capability
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DbgPrint
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: print debug messages).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - print debug messages
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DecryptMessage
+  dlls:
+  - secur32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: decrypt data via SSPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1140
+  mbc: []
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - decrypt data via SSPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DeleteFileTransacted
+  dlls: []
+  category: filesystem
+  description: 'API da categoria ''filesystem'' referenciada por 1 regra(s) capa (ex.: delete file).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0047
+  watch: Recupere caminhos (constantes ou montados) e o conteúdo lido/gravado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - delete file
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DeleteFileW
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via CopyFile2).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via CopyFile2
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DeleteService
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 1 regra(s) capa (ex.: delete service).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1543.003
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - delete service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DeleteUrlCacheEntry
+  dlls:
+  - wininet
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: delete internet cache).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - delete internet cache
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DirectInput8Create
+  dlls:
+  - dinput8
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: log keystrokes via direct input).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - log keystrokes via direct input
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DirectInputCreateA
+  dlls:
+  - dinput
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: log keystrokes via direct input).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - log keystrokes via direct input
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DirectInputCreateEx
+  dlls:
+  - dinput
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: log keystrokes via direct input).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - log keystrokes via direct input
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DirectInputCreateW
+  dlls:
+  - dinput
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: log keystrokes via direct input).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1056.001
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - log keystrokes via direct input
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DnsQueryEx
+  dlls: []
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: resolve DNS).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0011.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - resolve DNS
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DnsQuery_A
+  dlls: []
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: resolve DNS).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0011.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - resolve DNS
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DnsQuery_UTF8
+  dlls: []
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: resolve DNS).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0011.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - resolve DNS
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DnsQuery_W
+  dlls: []
+  category: network
+  description: 'API da categoria ''network'' referenciada por 1 regra(s) capa (ex.: resolve DNS).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0011.001
+  watch: Recupere host/URL/porta e o buffer enviado; procure a rotina que monta o protocolo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - resolve DNS
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DragQueryFile
+  dlls:
+  - shell32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: list drag and drop files).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1115
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - list drag and drop files
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DrawState
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DsEnumerateDomainTrusts
+  dlls: []
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: get domain trust relationships).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1482
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get domain trust relationships
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DsGetDcName
+  dlls: []
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: get domain controller name).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get domain controller name
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DsRoleGetPrimaryDomainInformation
+  dlls:
+  - netapi32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: get domain information).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1016
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get domain information
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DuplicateToken
+  dlls:
+  - advapi32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: impersonate user).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1134.001
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - impersonate user
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: DuplicateTokenEx
+  dlls:
+  - advapi32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: impersonate user).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1134.001
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - impersonate user
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ElfClearEventLogFile
+  dlls:
+  - advapi32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 1 regra(s) capa (ex.: clear Windows event logs).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070.001
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - clear Windows event logs
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EmptyClipboard
+  dlls:
+  - user32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: write clipboard data).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - E1510
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - write clipboard data
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EncryptMessage
+  dlls:
+  - secur32
+  category: crypto
+  description: 'API da categoria ''crypto'' referenciada por 1 regra(s) capa (ex.: encrypt data via SSPI).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1027
+  mbc: []
+  watch: Ache chave/IV e a origem do blob; decifre a configuração estaticamente se a chave for constante.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - encrypt data via SSPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EndUpdateResource
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 1 regra(s) capa (ex.: impersonate file version information).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - impersonate file version information
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumCalendarInfo
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumCalendarInfoEx
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumChildWindows
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumDateFormats
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumDependentServices
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 1 regra(s) capa (ex.: enumerate services).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1007
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate services
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumDesktopWindows
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumDeviceDrivers
+  dlls: []
+  category: collection
+  description: 'API da categoria ''collection'' referenciada por 1 regra(s) capa (ex.: enumerate device drivers on Windows).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1652
+  mbc: []
+  watch: Siga o buffer coletado até o ponto de gravação ou envio (arquivo, rede, pipe).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate device drivers on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumDirTree
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumDisplayMonitors
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumFontFamilies
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumFontFamiliesEx
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumFonts
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumLanguageGroupLocales
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumObjects
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumProcessModules
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 1 regra(s) capa (ex.: enumerate process modules).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  mbc: []
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate process modules
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumProcessModulesEx
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 1 regra(s) capa (ex.: enumerate process modules).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  mbc: []
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate process modules
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumProcesses
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 1 regra(s) capa (ex.: enumerate process modules).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1057
+  mbc: []
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate process modules
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumProps
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumPropsEx
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumPwrSchemes
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumServicesStatus
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 1 regra(s) capa (ex.: enumerate services).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1007
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate services
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumServicesStatusEx
+  dlls:
+  - advapi32
+  category: service
+  description: 'API da categoria ''service'' referenciada por 1 regra(s) capa (ex.: enumerate services).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1007
+  mbc: []
+  watch: Recupere nome, binário e tipo de início do serviço.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate services
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumSystemCodePages
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumSystemFirmwareTables
+  dlls:
+  - kernel32
+  category: hardware
+  description: 'API da categoria ''hardware'' referenciada por 1 regra(s) capa (ex.: enumerate system firmware tables).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Coleta de identificadores de hardware (fingerprinting/HWID).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate system firmware tables
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumSystemGeoID
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumSystemGeoNames
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumSystemLanguageGroups
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumSystemLocales
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumThreadWindows
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumTimeFormats
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumUILanguages
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EnumerateLoadedModules
+  dlls: []
+  category: code_loading
+  description: 'API da categoria ''code_loading'' referenciada por 1 regra(s) capa (ex.: execute shellcode via Windows callback function).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1620
+  mbc:
+  - F0015.006
+  watch: 'Siga o buffer carregado/executado: pode ser payload desempacotado.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - execute shellcode via Windows callback function
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EqualSid
+  dlls:
+  - advapi32
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: compare security identifiers).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - compare security identifiers
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: EvtOpenLog
+  dlls:
+  - wevtapi
+  category: anti_analysis
+  description: 'API da categoria ''anti_analysis'' referenciada por 1 regra(s) capa (ex.: clear Windows event logs).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1070.001
+  mbc: []
+  watch: Verifique o que acontece quando a checagem dispara (saída precoce, caminho alternativo, sleep).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - clear Windows event logs
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ExGetFirmwareEnvironmentVariable
+  dlls:
+  - ntoskrnl
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: get UEFI variable).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1542.001
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get UEFI variable
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: ExSetFirmwareEnvironmentVariable
+  dlls:
+  - ntoskrn
+  category: host
+  description: 'API da categoria ''host'' referenciada por 1 regra(s) capa (ex.: set UEFI variable).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack:
+  - T1542.001
+  mbc: []
+  watch: Interação genérica com o sistema; avalie o contexto do chamador.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - set UEFI variable
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: Exit
+  dlls: []
+  category: process
+  description: 'API da categoria ''process'' referenciada por 1 regra(s) capa (ex.: terminate process).'
+  description_source: generated_from_capa_rule_names
+  params: []
+  attack: []
+  mbc:
+  - C0018
+  watch: Recupere a linha de comando/caminho executado e o processo alvo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - terminate process
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc)
+- name: VirtualAlloc
+  dlls:
+  - kernel32
+  category: code_loading
+  description: Reserva/compromete memória no processo atual.
+  description_source: curated
+  params:
+  - lpAddress
+  - dwSize
+  - flProtect
+  attack: []
+  mbc:
+  - C0007
+  watch: Proteção RWX/RX e se o buffer recebe código depois (unpacking/shellcode).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - allocate memory
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: VirtualProtectEx
+  dlls:
+  - kernel32
+  category: process_injection
+  description: Muda a proteção de páginas em outro processo.
+  description_source: curated
+  params:
+  - hProcess
+  - flNewProtect
+  attack:
+  - T1055
+  mbc:
+  - C0008
+  watch: Patching remoto ou preparação de injeção.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - change memory protection
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: QueueUserAPC
+  dlls:
+  - kernel32
+  category: process_injection
+  description: Enfileira uma APC numa thread.
+  description_source: curated
+  params:
+  - pfnAPC
+  - hThread
+  attack:
+  - T1055.004
+  mbc: []
+  watch: APC injection/early bird em processo suspenso.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - inject APC
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NtUnmapViewOfSection
+  dlls: []
+  category: process_injection
+  description: Desmapeia uma seção da memória de um processo.
+  description_source: curated
+  params:
+  - ProcessHandle
+  - BaseAddress
+  attack:
+  - T1055.012
+  mbc: []
+  watch: 'Process hollowing: seguido de alocação e escrita da nova imagem.'
+  capa_rules_count: 1
+  capa_rules_sample:
+  - map section object
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: SetThreadContext
+  dlls:
+  - kernel32
+  category: process_injection
+  description: Altera registradores de uma thread.
+  description_source: curated
+  params:
+  - hThread
+  - lpContext
+  attack:
+  - T1055.003
+  - T1620
+  mbc: []
+  watch: Redireciona RIP/EIP para código injetado (hollowing/thread hijack).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hijack thread execution
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: ShellExecute
+  dlls:
+  - shell32
+  category: process
+  description: Abre arquivo/URL/comando pelo shell.
+  description_source: curated
+  params:
+  - lpVerb
+  - lpFile
+  - lpParameters
+  attack:
+  - T1106
+  mbc:
+  - C0017
+  watch: Verbo 'runas' (elevação), URLs abertas e comandos.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create process on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WinExec
+  dlls:
+  - kernel32
+  category: process
+  description: Executa um comando (API legada).
+  description_source: curated
+  params:
+  - lpCmdLine
+  attack:
+  - T1106
+  mbc:
+  - C0017
+  watch: Comando executado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create process on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: Process32First
+  dlls:
+  - kernel32
+  category: process
+  description: Inicia a enumeração de processos.
+  description_source: curated
+  params:
+  - hSnapshot
+  attack:
+  - T1057
+  - T1518
+  mbc: []
+  watch: Nomes de processo comparados (alvo ou anti-análise).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate processes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: Process32Next
+  dlls:
+  - kernel32
+  category: process
+  description: Continua a enumeração de processos.
+  description_source: curated
+  params:
+  - hSnapshot
+  attack:
+  - T1057
+  - T1518
+  mbc: []
+  watch: Nomes de processo comparados.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate processes
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: LoadLibraryEx
+  dlls: []
+  category: dynamic_linking
+  description: Carrega DLL com flags.
+  description_source: curated
+  params:
+  - lpLibFileName
+  - dwFlags
+  attack: []
+  mbc: []
+  watch: Carregamento como dado (resource) ou de caminho incomum.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - load ntoskrnl
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: LdrLoadDll
+  dlls: []
+  category: dynamic_linking
+  description: Carregamento de DLL pela API nativa.
+  description_source: curated
+  params:
+  - DllName
+  attack: []
+  mbc: []
+  watch: Contorno de hooks em LoadLibrary.
+  capa_rules_count: 0
+  capa_rules_sample: []
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: IsDebuggerPresent
+  dlls: []
+  category: anti_analysis
+  description: Indica se há depurador anexado ao processo.
+  description_source: curated
+  params: []
+  attack:
+  - T1622
+  mbc: []
+  watch: Desvio de fluxo quando retorna verdadeiro.
+  capa_rules_count: 0
+  capa_rules_sample: []
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetTickCount
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: Contador de milissegundos desde o boot.
+  description_source: curated
+  params: []
+  attack:
+  - T1497.002
+  - T1497.003
+  mbc:
+  - B0009.012
+  watch: Medições de tempo para detectar depuração/sandbox.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - detect mouse movement via activity checks on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: QueryPerformanceCounter
+  dlls:
+  - kernel32
+  category: anti_analysis
+  description: Contador de alta resolução.
+  description_source: curated
+  params:
+  - lpPerformanceCount
+  attack:
+  - T1497.002
+  - T1497.003
+  mbc:
+  - B0009.012
+  watch: Timing anti-debug.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - detect mouse movement via activity checks on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: SetClipboardData
+  dlls:
+  - user32
+  category: collection
+  description: Grava dados na área de transferência.
+  description_source: curated
+  params:
+  - uFormat
+  - hMem
+  attack:
+  - T1115
+  mbc:
+  - E1510
+  watch: Substituição de endereços (clipper).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - write clipboard data
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: HttpOpenRequest
+  dlls:
+  - wininet
+  category: network
+  description: Cria uma requisição HTTP (WinINet).
+  description_source: curated
+  params:
+  - lpszVerb
+  - lpszObjectName
+  attack:
+  - T1071.001
+  mbc:
+  - C0002.003
+  watch: Verbo e caminho.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - send HTTP request
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: HttpSendRequest
+  dlls:
+  - wininet
+  category: network
+  description: Envia a requisição HTTP (WinINet).
+  description_source: curated
+  params:
+  - hRequest
+  - lpOptional
+  attack:
+  - T1041
+  - T1071.001
+  mbc:
+  - C0002.003
+  watch: Corpo enviado (exfiltração).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - send HTTP request
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WinHttpOpen
+  dlls:
+  - winhttp
+  category: network
+  description: Inicializa uma sessão WinHTTP.
+  description_source: curated
+  params:
+  - pszAgentW
+  attack:
+  - T1071.001
+  mbc:
+  - C0002.008
+  watch: User-Agent.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - initialize WinHTTP library
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WinHttpConnect
+  dlls:
+  - winhttp
+  category: network
+  description: Define o servidor alvo WinHTTP.
+  description_source: curated
+  params:
+  - pswzServerName
+  - nServerPort
+  attack:
+  - T1071.001
+  mbc:
+  - C0002.003
+  watch: Host/porta.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - send HTTP request
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WinHttpSendRequest
+  dlls:
+  - winhttp
+  category: network
+  description: Envia requisição WinHTTP.
+  description_source: curated
+  params:
+  - hRequest
+  - lpOptional
+  attack:
+  - T1041
+  - T1071.001
+  mbc:
+  - C0002.003
+  watch: Corpo/cabeçalhos enviados.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - send HTTP request
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WinHttpReadData
+  dlls:
+  - winhttp
+  category: network
+  description: Lê a resposta WinHTTP.
+  description_source: curated
+  params:
+  - hRequest
+  - lpBuffer
+  attack:
+  - T1105
+  mbc:
+  - C0002.017
+  watch: O que é feito com a resposta.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - receive HTTP response
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: URLDownloadToFile
+  dlls:
+  - urlmon
+  category: network
+  description: Baixa uma URL para arquivo.
+  description_source: curated
+  params:
+  - szURL
+  - szFileName
+  attack:
+  - T1105
+  mbc:
+  - C0002.006
+  watch: URL e caminho gravado (dropper).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - download URL
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WSAStartup
+  dlls:
+  - ws2_32
+  category: network
+  description: Inicializa Winsock.
+  description_source: curated
+  params:
+  - wVersionRequested
+  attack: []
+  mbc:
+  - C0001.009
+  watch: Indica socket bruto; procure connect/send.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - initialize Winsock library
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: connect
+  dlls:
+  - ws2_32
+  category: network
+  description: Conecta um socket a um endereço remoto.
+  description_source: curated
+  params:
+  - s
+  - name
+  attack:
+  - T1095
+  mbc: []
+  watch: Endereço/porta (sockaddr) do servidor.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - connect socket
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: send
+  dlls:
+  - ws2_32
+  category: network
+  description: Envia dados por socket.
+  description_source: curated
+  params:
+  - s
+  - buf
+  - len
+  attack:
+  - T1041
+  mbc:
+  - C0001.007
+  watch: Conteúdo enviado.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - send data on socket
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: recv
+  dlls:
+  - ws2_32
+  category: network
+  description: Recebe dados por socket.
+  description_source: curated
+  params:
+  - s
+  - buf
+  attack: []
+  mbc:
+  - C0001.006
+  watch: Comandos recebidos (parser de C2).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - receive data on socket
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: gethostbyname
+  dlls:
+  - ws2_32
+  category: network
+  description: Resolve nome DNS (API legada).
+  description_source: curated
+  params:
+  - name
+  attack: []
+  mbc:
+  - C0011.001
+  watch: Domínio resolvido.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - resolve DNS
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: getaddrinfo
+  dlls: []
+  category: network
+  description: Resolve nome DNS.
+  description_source: curated
+  params:
+  - pNodeName
+  - pServiceName
+  attack: []
+  mbc:
+  - C0011.001
+  watch: Domínio/porta.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - resolve DNS
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: DnsQuery
+  dlls: []
+  category: network
+  description: Consulta DNS direta.
+  description_source: curated
+  params:
+  - pszName
+  - wType
+  attack:
+  - T1071.004
+  mbc: []
+  watch: Tipo TXT pode indicar C2 via DNS.
+  capa_rules_count: 0
+  capa_rules_sample: []
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RegSetValueEx
+  dlls:
+  - advapi32
+  category: registry
+  description: Grava um valor no registro.
+  description_source: curated
+  params:
+  - hKey
+  - lpValueName
+  - lpData
+  attack:
+  - T1112
+  - T1547.001
+  mbc:
+  - C0036.001
+  watch: Chaves Run/RunOnce/Services e dados gravados.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - set registry value
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RegCreateKeyEx
+  dlls:
+  - advapi32
+  category: registry
+  description: Cria/abre chave do registro.
+  description_source: curated
+  params:
+  - hKey
+  - lpSubKey
+  attack:
+  - T1112
+  mbc:
+  - C0036.003
+  - C0036.004
+  watch: Subchave criada.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create or open registry key
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RegQueryValueEx
+  dlls:
+  - advapi32
+  category: registry
+  description: Lê valor do registro.
+  description_source: curated
+  params:
+  - lpValueName
+  attack:
+  - T1012
+  mbc:
+  - C0036.006
+  watch: Valores lidos (MachineGuid, ProductName...).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - query or enumerate registry value
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RegDeleteValue
+  dlls:
+  - advapi32
+  category: registry
+  description: Apaga valor do registro.
+  description_source: curated
+  params:
+  - lpValueName
+  attack:
+  - T1112
+  mbc:
+  - C0036.007
+  watch: Limpeza de rastros.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - delete registry value
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: OpenSCManager
+  dlls:
+  - advapi32
+  category: service
+  description: Abre o gerenciador de serviços.
+  description_source: curated
+  params:
+  - dwDesiredAccess
+  attack:
+  - T1543.003
+  - T1569.002
+  mbc: []
+  watch: Precede criação/alteração de serviços.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create service
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: FindFirstFile
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Inicia enumeração de arquivos.
+  description_source: curated
+  params:
+  - lpFileName
+  attack:
+  - T1083
+  mbc:
+  - E1083
+  watch: Máscaras buscadas (documentos, carteiras).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate files on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: FindNextFile
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Continua enumeração de arquivos.
+  description_source: curated
+  params:
+  - hFindFile
+  attack:
+  - T1083
+  mbc:
+  - E1083
+  watch: Varredura de diretórios.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate files on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetTempPath
+  dlls:
+  - kernel32
+  category: filesystem
+  description: Obtém a pasta temporária.
+  description_source: curated
+  params: []
+  attack:
+  - T1083
+  mbc:
+  - E1083
+  watch: Local de drop.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get common file path
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: SHGetKnownFolderPath
+  dlls:
+  - shell32
+  category: filesystem
+  description: Obtém pasta conhecida por GUID.
+  description_source: curated
+  params:
+  - rfid
+  attack:
+  - T1083
+  mbc:
+  - E1083
+  watch: FOLDERID de AppData/Startup.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get common file path
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetComputerName
+  dlls:
+  - kernel32
+  category: system_info
+  description: Obtém o nome do computador.
+  description_source: curated
+  params: []
+  attack:
+  - T1082
+  mbc:
+  - E1082
+  watch: Fingerprint enviado ao C2.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get hostname
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetVolumeInformation
+  dlls:
+  - kernel32
+  category: system_info
+  description: Obtém dados do volume (serial).
+  description_source: curated
+  params:
+  - lpRootPathName
+  attack:
+  - T1082
+  mbc:
+  - E1082
+  watch: Serial usado como HWID.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get disk information
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GlobalMemoryStatusEx
+  dlls:
+  - kernel32
+  category: system_info
+  description: Obtém memória física.
+  description_source: curated
+  params: []
+  attack:
+  - T1082
+  - T1497.001
+  mbc: []
+  watch: Checagem de VM (pouca RAM).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get memory capacity
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: OpenProcessToken
+  dlls:
+  - advapi32
+  category: session
+  description: Abre o token de um processo.
+  description_source: curated
+  params:
+  - ProcessHandle
+  - DesiredAccess
+  attack:
+  - T1134
+  - T1134.001
+  mbc: []
+  watch: Precede ajuste de privilégios ou roubo de token.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - impersonate user
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: LookupPrivilegeValue
+  dlls: []
+  category: session
+  description: Converte nome de privilégio em LUID.
+  description_source: curated
+  params:
+  - lpName
+  attack:
+  - T1134
+  mbc: []
+  watch: Nome do privilégio pedido.
+  capa_rules_count: 0
+  capa_rules_sample: []
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: ImpersonateLoggedOnUser
+  dlls: []
+  category: session
+  description: Assume o contexto de segurança de outro usuário.
+  description_source: curated
+  params:
+  - hToken
+  attack:
+  - T1134.001
+  - T1548.002
+  mbc: []
+  watch: Roubo de token.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - bypass UAC via token manipulation
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: OpenMutex
+  dlls:
+  - kernel32
+  category: host
+  description: Abre mutex existente.
+  description_source: curated
+  params:
+  - lpName
+  attack: []
+  mbc:
+  - C0042
+  watch: Checagem de infecção prévia.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - create or open mutex on Windows
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: FindWindow
+  dlls:
+  - user32
+  category: gui
+  description: Procura janela por classe/título.
+  description_source: curated
+  params:
+  - lpClassName
+  - lpWindowName
+  attack:
+  - T1010
+  mbc: []
+  watch: Títulos de ferramentas de análise ou do jogo alvo.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - find graphical window
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: ShowWindow
+  dlls:
+  - user32
+  category: gui
+  description: Muda a visibilidade de uma janela.
+  description_source: curated
+  params:
+  - nCmdShow
+  attack:
+  - T1564.003
+  mbc: []
+  watch: SW_HIDE em console/janela própria.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - hide graphical window
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: D3D11CreateDeviceAndSwapChain
+  dlls: []
+  category: gui
+  description: Cria dispositivo Direct3D 11 e swap chain.
+  description_source: curated
+  params:
+  - pSwapChainDesc
+  attack: []
+  mbc: []
+  watch: Overlay gráfico (ImGui) — comum em cheats externos.
+  capa_rules_count: 0
+  capa_rules_sample: []
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: RtlDecompressBuffer
+  dlls: []
+  category: code_loading
+  description: Descomprime buffer (LZNT1/Xpress).
+  description_source: curated
+  params:
+  - CompressionFormat
+  - CompressedBuffer
+  attack:
+  - T1140
+  - T1560.002
+  mbc:
+  - C0024
+  watch: Payload comprimido embutido.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - compress data via WinAPI
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: FindResource
+  dlls:
+  - kernel32
+  category: code_loading
+  description: Localiza um recurso no módulo.
+  description_source: curated
+  params:
+  - lpName
+  - lpType
+  attack: []
+  mbc: []
+  watch: Recurso RCDATA com payload/config.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - extract resource via kernel32 functions
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: LoadResource
+  dlls:
+  - kernel32
+  category: code_loading
+  description: Carrega um recurso.
+  description_source: curated
+  params:
+  - hResInfo
+  attack: []
+  mbc: []
+  watch: Buffer do recurso decifrado/descomprimido depois.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - extract resource via kernel32 functions
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: WTSEnumerateSessions
+  dlls:
+  - wtsapi32
+  category: session
+  description: Enumera sessões de terminal.
+  description_source: curated
+  params: []
+  attack:
+  - T1057
+  mbc: []
+  watch: Alvo de injeção em sessão interativa.
+  capa_rules_count: 1
+  capa_rules_sample:
+  - enumerate processes on remote desktop session host
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: NetUserAdd
+  dlls:
+  - netapi32
+  category: session
+  description: Cria conta de usuário.
+  description_source: curated
+  params:
+  - buf
+  attack:
+  - T1136
+  - T1136.001
+  mbc: []
+  watch: Contas criadas (persistência).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - add user account
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: GetForegroundWindow
+  dlls:
+  - user32
+  category: collection
+  description: Obtém a janela em primeiro plano.
+  description_source: curated
+  params: []
+  attack:
+  - T1010
+  mbc:
+  - E1010
+  watch: Registro do título ativo junto com teclas (keylogger).
+  capa_rules_count: 1
+  capa_rules_sample:
+  - get graphical window text
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation
+- name: MessageBox
+  dlls: []
+  category: gui
+  description: Exibe caixa de mensagem.
+  description_source: curated
+  params:
+  - lpText
+  - lpCaption
+  attack: []
+  mbc: []
+  watch: Textos de isca/erro falso.
+  capa_rules_count: 0
+  capa_rules_sample: []
+  source: capa-rules@tools/capa-rules (namespaces, att&ck, mbc) + ReAtlas curation

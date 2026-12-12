@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>ReAtlas Case Report — Windows System32 hostname.exe — Forensic Audit (case_20261210_0f9b50ae)</title>
+<style>
+
+:root {
+  --bg: #0B0C0A;
+  --surface: #111310;
+  --surface-alt: #161914;
+  --well: #050605;
+  --border: #252922;
+  --border-strong: #394035;
+  --text: #E6EBE4;
+  --muted: #8C9689;
+  --accent: #00E676;
+  --accent-dim: rgba(0, 230, 118, 0.12);
+  --warn: #FFB800;
+  --warn-dim: rgba(255, 184, 0, 0.13);
+  --danger: #FF3B30;
+  --danger-dim: rgba(255, 59, 48, 0.14);
+  --mono: 'JetBrains Mono', 'Cascadia Code', 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.muted { color: var(--muted); }
+.txt-danger { color: var(--danger); font-weight: 700; }
+.head-note { font-size: 11px; color: var(--muted); }
+.sep { color: var(--border-strong); margin: 0 6px; }
+
+/* Header */
+.exec-header { border-top: 2px solid var(--accent); }
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.subline { font-size: 12px; color: var(--muted); }
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 16px;
+}
+.meta-cell {
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meta-k {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.meta-v { font-size: 12px; }
+
+.hash-box {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  background: var(--well);
+}
+.hash-row {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.hash-row:last-child { border-bottom: none; }
+.hash-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+.hash-val { overflow-x: auto; white-space: nowrap; color: var(--accent); }
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  padding: 14px 16px;
+}
+.kpi-ok { border-left-color: var(--accent); }
+.kpi-warn { border-left-color: var(--warn); }
+.kpi-danger { border-left-color: var(--danger); }
+.kpi-accent { border-left-color: var(--accent); }
+.kpi-neutral { border-left-color: var(--border-strong); }
+.kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.kpi-value { font-size: 28px; font-weight: 700; margin: 4px 0 2px; line-height: 1.1; }
+.kpi-sub { font-size: 11px; color: var(--muted); }
+
+/* Buttons & Controls */
+.btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.btn-primary:hover { background: var(--accent); color: #000000; }
+.btn-sm { padding: 3px 8px; font-size: 11px; }
+.pill.active { background: var(--accent); color: #000000; border-color: var(--accent); font-weight: 700; }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.input, .select {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--well);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding: 6px 10px;
+}
+.input { flex: 1; min-width: 220px; }
+.input:focus, .select:focus { outline: none; border-color: var(--accent); }
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Badges & Chips */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.badge-ok, .badge-accent { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.badge-warn { border-color: var(--warn); color: var(--warn); background: var(--warn-dim); }
+.badge-danger { border-color: var(--danger); color: var(--danger); background: var(--danger-dim); }
+.badge-neutral { border-color: var(--border-strong); color: var(--muted); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ev-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.ev-chip:hover { background: var(--accent); color: #000000; }
+.loc-chip {
+  background: var(--well);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+/* Tables & Entropy */
+.table-wrap { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--surface-alt);
+}
+.data-table th.num, .data-table td.num { text-align: right; }
+.bar-cell { min-width: 180px; }
+.entropy-track {
+  position: relative;
+  height: 14px;
+  background: var(--well);
+  border: 1px solid var(--border);
+}
+.entropy-bar { height: 100%; }
+.bar-ok { background: var(--accent); }
+.bar-warn { background: var(--warn); }
+.bar-danger { background: var(--danger); }
+.entropy-threshold {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  border-left: 1px dashed var(--danger);
+  z-index: 2;
+}
+.die-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+
+/* MITRE Grid */
+.tactic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.tactic-col { border: 1px solid var(--border); background: var(--surface-alt); }
+.tactic-head {
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  color: var(--warn);
+}
+.tactic-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.attck-pill { font-size: 11px; padding: 4px 6px; background: var(--well); border: 1px solid var(--border); }
+.sub-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.sub-block h3 { margin-bottom: 10px; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
+
+/* IOCs */
+.ioc-val code { word-break: break-all; color: var(--text); }
+
+/* Findings */
+.findings-list { display: flex; flex-direction: column; gap: 12px; }
+.finding-card {
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  background: var(--surface-alt);
+  padding: 14px 16px;
+}
+.finding-card.kind-observation { border-left-color: var(--accent); }
+.finding-card.kind-inference { border-left-color: var(--warn); }
+.finding-card.kind-unknown { border-left-color: var(--muted); }
+.finding-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.finding-title-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fid { color: var(--accent); font-weight: 700; }
+.badge-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.finding-detail { margin: 10px 0 12px; white-space: pre-wrap; color: var(--text); }
+.finding-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.conf-wrap, .meta-inline { display: flex; flex-direction: column; gap: 5px; }
+.conf-track { height: 8px; background: var(--well); border: 1px solid var(--border); }
+.conf-fill { height: 100%; background: var(--accent); }
+
+/* Evidence Gallery */
+.ev-list { display: flex; flex-direction: column; gap: 8px; }
+.ev-card {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  transition: border-color 0.2s ease;
+}
+.ev-card.ev-highlight {
+  border-color: var(--accent);
+  border-left: 4px solid var(--accent);
+}
+.ev-card > summary {
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  list-style: none;
+}
+.ev-card > summary::-webkit-details-marker { display: none; }
+.ev-card > summary::before { content: '+'; color: var(--accent); font-weight: 700; width: 12px; display: inline-block; }
+.ev-card[open] > summary::before { content: '-'; }
+.ev-id { color: var(--accent); font-weight: 700; }
+.ev-tool { font-weight: 700; }
+.ev-engine { color: var(--muted); flex: 1; min-width: 140px; }
+.ev-dur, .ev-time { color: var(--muted); font-size: 11px; }
+.ev-body {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lim-box { border: 1px solid var(--warn); background: var(--warn-dim); padding: 8px 12px; }
+.lim-box ul { margin: 6px 0 0 18px; padding: 0; }
+.json-well {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--well);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-height: 360px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Notes */
+.note-list, .question-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.nid { color: var(--accent); }
+.report-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media print {
+  :root {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-alt: #F7F7F7;
+    --well: #F4F4F4;
+    --border: #CCCCCC;
+    --border-strong: #888888;
+    --text: #000000;
+    --muted: #444444;
+    --accent: #006633;
+    --accent-dim: #E8F5EE;
+    --warn: #8A5A00;
+    --warn-dim: #FFF6E0;
+    --danger: #B00020;
+    --danger-dim: #FDECEA;
+  }
+  .no-print { display: none !important; }
+  .shell { padding: 0; max-width: none; }
+  .panel, .finding-card, .ev-card { break-inside: avoid; }
+  .json-well { max-height: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  
+<header class="panel exec-header">
+  <div class="header-top">
+    <div class="brand-block">
+      <div class="brand-tag">REATLAS CASE REPORT</div>
+      <h1>Windows System32 hostname.exe — Forensic Audit</h1>
+      <div class="subline">
+        <span>Case ID: <code>case_20261210_0f9b50ae</code></span>
+        <span class="sep">|</span>
+        <span>Updated: <code>2026-12-10 21:33 UTC</code></span>
+        <span class="sep">|</span>
+        <span>Phase: <code>detection</code></span>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <button type="button" class="btn btn-primary" id="btn-print">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-cell">
+      <span class="meta-k">Target File</span>
+      <span class="meta-v"><code>HOSTNAME.EXE</code></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">Target Kind / Arch</span>
+      <span class="meta-v"><code>native_pe</code> / <code>x86_64</code></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">File Size</span>
+      <span class="meta-v">14.50 KB (14,848 B)</span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">Playbook</span>
+      <span class="meta-v"><code>native_pe_elf</code></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">Protection / VM Status</span>
+      <span class="meta-v"><span class="badge badge-ok">UNPACKED / STANDARD</span></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">Degraded Engines</span>
+      <span class="meta-v"><span class="muted">none</span></span>
+    </div>
+  </div>
+  <div class="meta-grid" aria-label="PE Forensic Metadata">
+    <div class="meta-cell">
+      <span class="meta-k">Compile Timestamp (UTC)</span>
+      <span class="meta-v"><code>1973-06-10T00:28:26Z</code> <span class="badge badge-warn">reproducible_build_hash_timestamp</span></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">UAC / Windows Manifest</span>
+      <span class="meta-v"><span class="badge badge-ok">asInvoker</span> <code>Microsoft.Windows.Net.hostname</code></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">Authenticode Signature</span>
+      <span class="meta-v"><span class="badge badge-neutral">UNSIGNED (no embedded Authenticode)</span></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">TLS Callbacks</span>
+      <span class="meta-v"><span class="muted">0 callbacks</span></span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">Version Info (VS_VERSION_INFO)</span>
+      <span class="meta-v">FileDescription: Hostname APP | CompanyName: Microsoft Corporation | OriginalFilename: hostname.exe | FileVersion: 10.0.19041.7844 (WinBuild.160101.0800)</span>
+    </div>
+    <div class="meta-cell">
+      <span class="meta-k">PDB / Rich / Resources</span>
+      <span class="meta-v">PDB: <code>hostname.pdb</code> <span class="sep">|</span> Rich: <code>9</code> <span class="sep">|</span> Resources: <code>RT_VERSION(1), RT_MANIFEST(1), CUSTOM:MUI(1)</code></span>
+    </div>
+  </div>
+
+  <div class="hash-box">
+    <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash-val">0f9b50aec847361a330f8447708080d1bda6c07f132aa602e5e10dc9711fde34</code><button type="button" class="btn btn-sm copy-btn" data-copy="0f9b50aec847361a330f8447708080d1bda6c07f132aa602e5e10dc9711fde34">Copy</button></div>
+    <div class="hash-row"><span class="hash-label">SHA-1</span><code class="hash-val">4b9515d374f0cefd2525f7fe0fd22d63063248b5</code><button type="button" class="btn btn-sm copy-btn" data-copy="4b9515d374f0cefd2525f7fe0fd22d63063248b5">Copy</button></div>
+    <div class="hash-row"><span class="hash-label">MD5</span><code class="hash-val">337db41f329ca04f05a5335bd5625297</code><button type="button" class="btn btn-sm copy-btn" data-copy="337db41f329ca04f05a5335bd5625297">Copy</button></div>
+    <div class="hash-row"><span class="hash-label">IMPHASH</span><code class="hash-val">5cd891320c666621e9783444db8cba78</code><button type="button" class="btn btn-sm copy-btn" data-copy="5cd891320c666621e9783444db8cba78">Copy</button></div>
+  </div>
+</header>
+
+  <section class="kpi-grid" aria-label="Epistemic KPIs"><div class="kpi-card kpi-ok"><div class="kpi-label">Observations</div><div class="kpi-value">1</div><div class="kpi-sub">Direct evidence facts</div></div><div class="kpi-card kpi-warn"><div class="kpi-label">Inferences</div><div class="kpi-value">1</div><div class="kpi-sub">Anchored hypotheses</div></div><div class="kpi-card kpi-neutral"><div class="kpi-label">Residual Unknowns</div><div class="kpi-value">1</div><div class="kpi-sub">Explicit gaps</div></div><div class="kpi-card kpi-accent"><div class="kpi-label">Retained Evidences</div><div class="kpi-value">6</div><div class="kpi-sub">Disk-persisted handles</div></div><div class="kpi-card kpi-danger"><div class="kpi-label">Extracted IOCs</div><div class="kpi-value">1</div><div class="kpi-sub">Network / host artifacts</div></div><div class="kpi-card kpi-warn"><div class="kpi-label">MITRE ATT&amp;CK</div><div class="kpi-value">2</div><div class="kpi-sub">Mapped technique IDs</div></div></section>
+  
+<section class="panel" id="sec-entropy">
+  <div class="panel-head">
+    <h2>Sections &amp; Shannon Entropy Profile</h2>
+    <span class="head-note">Alert threshold: 7.20 bits/byte (packing, encryption, or VM bytecode)</span>
+  </div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Section</th><th class='num'>Size (B)</th><th>Perms</th><th class='num'>Shannon (0-8)</th><th>Entropy Profile (alert line: 7.2)</th><th>Flags</th></tr></thead><tbody><tr><td><code>.text</code></td><td class="num">5,120</td><td><code>r-x</code></td><td class="num ">5.521</td><td class="bar-cell"><div class="entropy-track" title="Threshold 7.20"><div class="entropy-threshold" style="left:90%"></div><div class="entropy-bar bar-ok" style="width:69.0%"></div></div></td><td><span class="muted">normal</span></td></tr><tr><td><code>.rdata</code></td><td class="num">4,608</td><td><code>r--</code></td><td class="num ">4.201</td><td class="bar-cell"><div class="entropy-track" title="Threshold 7.20"><div class="entropy-threshold" style="left:90%"></div><div class="entropy-bar bar-ok" style="width:52.5%"></div></div></td><td><span class="muted">normal</span></td></tr><tr><td><code>.data</code></td><td class="num">512</td><td><code>rw-</code></td><td class="num ">0.301</td><td class="bar-cell"><div class="entropy-track" title="Threshold 7.20"><div class="entropy-threshold" style="left:90%"></div><div class="entropy-bar bar-ok" style="width:3.8%"></div></div></td><td><span class="muted">normal</span></td></tr><tr><td><code>.pdata</code></td><td class="num">512</td><td><code>r--</code></td><td class="num ">2.651</td><td class="bar-cell"><div class="entropy-track" title="Threshold 7.20"><div class="entropy-threshold" style="left:90%"></div><div class="entropy-bar bar-ok" style="width:33.1%"></div></div></td><td><span class="muted">normal</span></td></tr><tr><td><code>.rsrc</code></td><td class="num">2,560</td><td><code>r--</code></td><td class="num ">3.821</td><td class="bar-cell"><div class="entropy-track" title="Threshold 7.20"><div class="entropy-threshold" style="left:90%"></div><div class="entropy-bar bar-ok" style="width:47.8%"></div></div></td><td><span class="muted">normal</span></td></tr><tr><td><code>.reloc</code></td><td class="num">512</td><td><code>r--</code></td><td class="num ">0.444</td><td class="bar-cell"><div class="entropy-track" title="Threshold 7.20"><div class="entropy-threshold" style="left:90%"></div><div class="entropy-bar bar-ok" style="width:5.5%"></div></div></td><td><span class="muted">normal</span></td></tr></tbody></table></div>
+  <div class="die-strip"><span class="meta-k">DIE Detections</span><div class="chip-row"><span class="badge badge-neutral">linker: Microsoft Linker (14.16.27412)</span><span class="badge badge-neutral">compiler: Microsoft Visual C/C++ (19.16.27412)</span><span class="badge badge-neutral">tool: Microsoft Visual Studio (2017, 15.9)</span><span class="badge badge-neutral">debug data: Records</span><span class="badge badge-neutral">~debug data: Contains</span></div></div>
+</section>
+
+  
+<section class="panel" id="sec-mitre">
+  <div class="panel-head">
+    <h2>Capabilities &amp; MITRE ATT&amp;CK / MBC Matrix</h2>
+    <span class="head-note">Aggregated from CAPA, YARA, and Investigation Notebook</span>
+  </div>
+  <div class="tactic-grid"><div class="tactic-col"><div class="tactic-head">Discovery (1)</div><div class="tactic-body"><div class="attck-pill"><code>T1082</code> System Information Discovery</div></div></div><div class="tactic-col"><div class="tactic-head">Execution (1)</div><div class="tactic-body"><div class="attck-pill"><code>T1129</code> Shared Modules</div></div></div><div class="tactic-col"><div class="tactic-head">Notebook Findings (1)</div><div class="tactic-body"><div class="attck-pill"><code>T1082</code> </div></div></div></div>
+  <div class="sub-block"><h3>MBC Behaviors (3)</h3><div class="chip-row"><span class="badge badge-warn">C0001.009 Socket Communication</span><span class="badge badge-warn">C0018 Terminate Process</span><span class="badge badge-warn">E1082 System Information Discovery</span></div></div>
+  <div class="sub-block"><h3>Detected Capabilities (4)</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Capability</th><th>Namespace</th><th class='num'>Matches</th><th>Evidence</th></tr></thead><tbody><tr><td>initialize Winsock library</td><td><code>communication/socket</code></td><td class="num">1</td><td><button type="button" class="ev-chip" data-ev-target="ev-ev_analyze_capabilities_2c73b07a84">ev_analyze_capabilities_2c73b07a84</button></td></tr><tr><td>query environment variable</td><td><code>host-interaction/environment-variable</code></td><td class="num">2</td><td><button type="button" class="ev-chip" data-ev-target="ev-ev_analyze_capabilities_2c73b07a84">ev_analyze_capabilities_2c73b07a84</button></td></tr><tr><td>terminate process</td><td><code>host-interaction/process/terminate</code></td><td class="num">1</td><td><button type="button" class="ev-chip" data-ev-target="ev-ev_analyze_capabilities_2c73b07a84">ev_analyze_capabilities_2c73b07a84</button></td></tr><tr><td>parse PE header</td><td><code>load-code/pe</code></td><td class="num">2</td><td><button type="button" class="ev-chip" data-ev-target="ev-ev_analyze_capabilities_2c73b07a84">ev_analyze_capabilities_2c73b07a84</button></td></tr></tbody></table></div></div>
+  
+</section>
+
+  
+<section class="panel" id="sec-iocs">
+  <div class="panel-head">
+    <h2>Indicators of Compromise (IOCs)</h2>
+    <span class="head-note" id="ioc-visible-count">1 / 1 shown</span>
+  </div>
+  <div class="toolbar no-print">
+    <input type="search" id="ioc-search" class="input" placeholder="Search IOCs (URL, IP, domain, registry, path)..." aria-label="Search IOCs">
+    <select id="ioc-type-filter" class="select" aria-label="Filter IOC type"><option value="all">All types (1)</option><option value="ipv4">ipv4 (1)</option></select>
+    <button type="button" class="btn btn-primary" id="btn-copy-all-iocs">Copy All IOCs</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Type</th><th>Indicator Value</th><th>Source</th><th>Evidence</th><th class="no-print">Action</th></tr></thead>
+      <tbody id="ioc-tbody"><tr class="ioc-row" data-ioc-type="ipv4" data-ioc-search="ipv4 5.1.0.0 static"><td><span class="badge badge-accent">IPV4</span> <span class="badge badge-neutral">public</span></td><td class="ioc-val"><code>5.1.0.0</code></td><td><code>static</code></td><td><button type="button" class="ev-chip" data-ev-target="ev-ev_extract_strings_iocs_07eb97ee3b">ev_extract_strings_iocs_07eb97ee3b</button></td><td class="no-print"><button type="button" class="btn btn-sm copy-btn" data-copy="5.1.0.0">Copy</button></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+  
+<section class="panel" id="sec-findings">
+  <div class="panel-head">
+    <h2>Epistemic Findings (Investigation Notebook)</h2>
+    <span class="head-note" id="finding-visible-count">3 / 3 shown</span>
+  </div>
+  <div class="toolbar no-print">
+    <div class="filter-pills" id="kind-filters" role="group" aria-label="Filter by epistemic kind">
+      <button type="button" class="btn btn-sm pill active" data-filter-kind="all">All (3)</button>
+      <button type="button" class="btn btn-sm pill" data-filter-kind="observation">Observations</button>
+      <button type="button" class="btn btn-sm pill" data-filter-kind="inference">Inferences</button>
+      <button type="button" class="btn btn-sm pill" data-filter-kind="unknown">Unknowns</button>
+    </div>
+    <select id="severity-filter" class="select" aria-label="Filter by severity">
+      <option value="all">All severities</option>
+      <option value="critical">Critical</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+      <option value="info">Info</option>
+    </select>
+  </div>
+  <div class="findings-list" id="findings-list">
+    <article class="finding-card kind-observation" data-kind="observation" data-severity="info"><div class="finding-head"><div class="finding-title-row"><code class="fid">fnd_001</code><h3>PE32+ Console Utility with Microsoft VersionInfo &amp; asInvoker Manifest</h3></div><div class="badge-group"><span class="badge badge-ok">OBSERVATION</span><span class="badge badge-neutral">INFO</span><span class="badge badge-neutral">OPEN</span><span class="badge badge-neutral">pe_forensics</span></div></div><p class="finding-detail">Structural and resource triage confirmed x86_64 PE32+ executable with OriginalFilename=hostname.exe, CompanyName=Microsoft Corporation, RT_MANIFEST requestedExecutionLevel=asInvoker, PDB=hostname.pdb, and 0 TLS callbacks.</p><div class="finding-meta"><div class="conf-wrap"><span class="meta-k">Confidence (98%)</span><div class="conf-track"><div class="conf-fill" style="width:98%"></div></div></div><div class="meta-inline"><span class="meta-k">Evidence Anchors</span><div class="chip-row"><button type="button" class="ev-chip" data-ev-target="ev-ev_triage_binary_4c69f76234">ev_triage_binary_4c69f76234</button><button type="button" class="ev-chip" data-ev-target="ev-ev_detect_protections_70693aa73d">ev_detect_protections_70693aa73d</button></div></div><div class="meta-inline"><span class="meta-k">Locations</span><div class="chip-row"><code class="loc-chip">0x140001c10</code></div></div></div></article><article class="finding-card kind-inference" data-kind="inference" data-severity="low"><div class="finding-head"><div class="finding-title-row"><code class="fid">fnd_002</code><h3>Standard Hostname Query Behavior Consistent with Windows Inbox Utility</h3></div><div class="badge-group"><span class="badge badge-warn">INFERENCE</span><span class="badge badge-neutral">LOW</span><span class="badge badge-neutral">OPEN</span><span class="badge badge-neutral">capability</span></div></div><p class="finding-detail">CAPA capability mapping and 0/55 YARA matches align with a standard un-obfuscated Windows console binary querying local host identity.</p><div class="finding-meta"><div class="conf-wrap"><span class="meta-k">Confidence (92%)</span><div class="conf-track"><div class="conf-fill" style="width:92%"></div></div></div><div class="meta-inline"><span class="meta-k">Evidence Anchors</span><div class="chip-row"><button type="button" class="ev-chip" data-ev-target="ev-ev_analyze_capabilities_2c73b07a84">ev_analyze_capabilities_2c73b07a84</button><button type="button" class="ev-chip" data-ev-target="ev-ev_scan_yara_e026ac95d6">ev_scan_yara_e026ac95d6</button><button type="button" class="ev-chip" data-ev-target="ev-ev_extract_strings_iocs_07eb97ee3b">ev_extract_strings_iocs_07eb97ee3b</button></div></div><div class="meta-inline"><span class="meta-k">Locations</span><div class="chip-row"><span class="muted">-</span></div></div><div class="meta-inline"><span class="meta-k">MITRE ATT&amp;CK</span><div class="chip-row"><span class="badge badge-warn">T1082</span></div></div></div></article><article class="finding-card kind-unknown" data-kind="unknown" data-severity="info"><div class="finding-head"><div class="finding-title-row"><code class="fid">fnd_003</code><h3>External Windows OS Catalog (.cat) Signature Verification Scope</h3></div><div class="badge-group"><span class="badge badge-neutral">UNKNOWN</span><span class="badge badge-neutral">INFO</span><span class="badge badge-neutral">OPEN</span><span class="badge badge-neutral">signature</span></div></div><p class="finding-detail">Inbox System32 utilities use detached WinSxS catalog signatures rather than embedded Authenticode IMAGE_DIRECTORY_ENTRY_SECURITY tables; catalog verification requires host OS catalog context.</p><div class="finding-meta"><div class="conf-wrap"><span class="meta-k">Confidence (50%)</span><div class="conf-track"><div class="conf-fill" style="width:50%"></div></div></div><div class="meta-inline"><span class="meta-k">Evidence Anchors</span><div class="chip-row"><span class="muted">none (epistemic unknown)</span></div></div><div class="meta-inline"><span class="meta-k">Locations</span><div class="chip-row"><span class="muted">-</span></div></div></div></article>
+  </div>
+</section>
+
+  
+<section class="panel" id="sec-evidence">
+  <div class="panel-head">
+    <h2>Retained Evidence Timeline</h2>
+    <div class="head-actions no-print">
+      <button type="button" class="btn btn-sm" id="btn-expand-ev">Expand All</button>
+      <button type="button" class="btn btn-sm" id="btn-collapse-ev">Collapse All</button>
+    </div>
+  </div>
+  <div class="ev-list"><details class="ev-card" id="ev-ev_triage_binary_4c69f76234"><summary><code class="ev-id">ev_triage_binary_4c69f76234</code><span class="ev-tool">triage_binary</span><span class="ev-engine">lief (1.0.0)</span><span class="badge badge-ok">COMPLETE</span><span class="ev-dur">438 ms</span><span class="ev-time">21:33:46 UTC</span></summary><div class="ev-body"><div class="chip-row"><span class="badge badge-neutral">headers (22)</span><span class="badge badge-neutral">sections (6)</span><span class="badge badge-neutral">imports (52)</span><span class="badge badge-neutral">exports (0)</span><span class="badge badge-neutral">mitigations (6)</span><span class="badge badge-neutral">overlay (6)</span><span class="badge badge-neutral">hashes (5)</span><span class="badge badge-neutral">pe_forensics (10)</span><span class="badge badge-neutral">manifest (7)</span><span class="badge badge-neutral">version_info (9)</span><span class="badge badge-neutral">authenticode (8)</span><span class="badge badge-neutral">tls_callbacks (0)</span><span class="badge badge-neutral">resources (3)</span></div><pre class="json-well">{
+  &quot;filename&quot;: &quot;HOSTNAME.EXE&quot;,
+  &quot;size_bytes&quot;: 14848,
+  &quot;sha256&quot;: &quot;0f9b50aec847361a330f8447708080d1bda6c07f132aa602e5e10dc9711fde34&quot;,
+  &quot;md5&quot;: &quot;337db41f329ca04f05a5335bd5625297&quot;,
+  &quot;target_kind&quot;: &quot;native_pe&quot;,
+  &quot;arch&quot;: &quot;x86_64&quot;,
+  &quot;bits&quot;: 64,
+  &quot;subsystem&quot;: &quot;WINDOWS_CUI&quot;,
+  &quot;entry_point&quot;: &quot;0x140001c10&quot;,
+  &quot;overall_entropy&quot;: 4.6927,
+  &quot;sections_count&quot;: 6,
+  &quot;wx_sections&quot;: [],
+  &quot;high_entropy_sections&quot;: [],
+  &quot;imports_count&quot;: 52,
+  &quot;imported_libraries_count&quot;: 17,
+  &quot;exports_count&quot;: 0,
+  &quot;mitigations&quot;: {
+    &quot;aslr&quot;: true,
+    &quot;high_entropy_va&quot;: true,
+    &quot;dep_nx&quot;: true,
+    &quot;no_seh&quot;: false,
+    &quot;cfg&quot;: true,
+    &quot;authenticode_present&quot;: false
+  },
+  &quot;overlay&quot;: {
+    &quot;has_overlay&quot;: false,
+    &quot;offset&quot;: 0,
+    &quot;size&quot;: 0,
+    &quot;ratio&quot;: 0.0,
+    &quot;entropy&quot;: 0.0,
+    &quot;magic_hint&quot;: &quot;none&quot;
+  },
+  &quot;cached&quot;: false,
+  &quot;imphash&quot;: &quot;5cd891320c666621e9783444db8cba78&quot;,
+  &quot;compile_timestamp&quot;: {
+    &quot;raw&quot;: 108520106,
+    &quot;hex&quot;: &quot;0x677e2aa&quot;,
+    &quot;utc&quot;: &quot;1973-06-10T00:28:26Z&quot;,
+    &quot;forged_or_anomalous_timestamp&quot;: true,
+    &quot;anomaly_reason&quot;: &quot;reproducible_build_hash_timestamp&quot;,
+    &quot;is_reproducible_build&quot;: true
+  },
+  &quot;forged_or_anomalous_timestamp&quot;: true,
+  &quot;manifest&quot;: {
+    &quot;present&quot;: true,
+    &quot;requested_execution_level&quot;: &quot;asInvoker&quot;,
+    &quot;ui_access&quot;: false,
+    &quot;requires_uac_elevation&quot;: false,
+    &quot;uac_warning&quot;: null,
+    &quot;assembly_identity&quot;: {
+      &quot;version&quot;: &quot;5.1.0.0&quot;,
+      &quot;processorArchitecture&quot;: &quot;amd64&quot;,
+      &quot;name&quot;: &quot;Microsoft.Windows.Net.hostname&quot;,
+      &quot;type&quot;: &quot;win32&quot;
+    },
+    &quot;xxe_blocked&quot;: false
+  },
+  &quot;version_info&quot;: {
+    &quot;present&quot;: true,
+    &quot;CompanyName&quot;: &quot;Microsoft Corporation&quot;,
+    &quot;ProductName&quot;: &quot;Microsoft® Windows® Operating System&quot;,
+    &quot;FileDescription&quot;: &quot;Hostname APP&quot;,
+    &quot;OriginalFilename&quot;: &quot;hostname.exe&quot;,
+    &quot;InternalName&quot;: &quot;hostname.exe&quot;,
+    &quot;FileVersion&quot;: &quot;10.0.19041.7844 (WinBuild.160101.0800)&quot;,
+    &quot;ProductVersion&quot;: &quot;10.0.19041.7844&quot;,
+    &quot;LegalCopyright&quot;: &quot;© Microsoft Corporation. All rights reserved.&quot;
+  },
+  &quot;authenticode&quot;: {
+    &quot;is_signed&quot;: false,
+    &quot;certificate_table_size&quot;: 0,
+    &quot;subject&quot;: null,
+    &quot;issuer&quot;: null,
+    &quot;certificates_count&quot;: 0
+  },
+  &quot;tls_callbacks&quot;: [],
+  &quot;tls_callbacks_count&quot;: 0,
+  &quot;pdb_path&quot;: &quot;hostname.pdb&quot;,
+  &quot;rich_header&quot;: {
+    &quot;present&quot;: true,
+    &quot;entries_count&quot;: 9
+  },
+  &quot;resources_summary&quot;: {
+    &quot;total_count&quot;: 3,
+    &quot;total_size_bytes&quot;: 1848,
+    &quot;by_type&quot;: [
+      {
+        &quot;type&quot;: &quot;RT_VERSION&quot;,
+        &quot;count&quot;: 1,
+        &quot;total_size&quot;: 912,
+        &quot;max_entropy&quot;: 3.4906
+      },
+      {
+        &quot;type&quot;: &quot;RT_MANIFEST&quot;,
+        &quot;count&quot;: 1,
+        &quot;total_size&quot;: 736,
+        &quot;max_entropy&quot;: 4.91
+      },
+      {
+        &quot;type&quot;: &quot;CUSTOM:MUI&quot;,
+        &quot;count&quot;: 1,
+        &quot;total_size&quot;: 200,
+        &quot;max_entropy&quot;: 2.7232
+      }
+    ]
+  }
+}</pre></div></details><details class="ev-card" id="ev-ev_detect_protections_70693aa73d"><summary><code class="ev-id">ev_detect_protections_70693aa73d</code><span class="ev-tool">detect_protections</span><span class="ev-engine">diec (die 4.0.0)</span><span class="badge badge-ok">COMPLETE</span><span class="ev-dur">905 ms</span><span class="ev-time">21:33:47 UTC</span></summary><div class="ev-body"><div class="chip-row"><span class="badge badge-neutral">die_detections (5)</span><span class="badge badge-neutral">entropy_map (7)</span><span class="badge badge-neutral">section_anomalies (0)</span><span class="badge badge-neutral">vm_heuristics (11)</span><span class="badge badge-neutral">recommendations (1)</span></div><pre class="json-well">{
+  &quot;is_packed_or_vm&quot;: false,
+  &quot;protection_profile&quot;: &quot;unpacked&quot;,
+  &quot;primary_protector&quot;: null,
+  &quot;protector_confidence&quot;: 0.0,
+  &quot;all_detected_protectors&quot;: [],
+  &quot;compilers&quot;: [
+    &quot;Compiler: Microsoft Visual C/C++ (19.16.27412) [LTCG/C]&quot;
+  ],
+  &quot;overall_entropy&quot;: 4.6927,
+  &quot;import_obfuscation_score&quot;: 0.0,
+  &quot;tls_callbacks_count&quot;: 0,
+  &quot;entry_point_stub&quot;: {
+    &quot;inspected&quot;: true,
+    &quot;entry_point_va&quot;: &quot;0x140001c10&quot;,
+    &quot;entry_section&quot;: &quot;.text&quot;,
+    &quot;matched_stub&quot;: null,
+    &quot;protector_family&quot;: null,
+    &quot;confidence&quot;: 0.0,
+    &quot;preview_instructions&quot;: [
+      &quot;0x140001c10: sub rsp, 0x28&quot;,
+      &quot;0x140001c14: call 0x140001e84&quot;,
+      &quot;0x140001c19: add rsp, 0x28&quot;,
+      &quot;0x140001c1d: jmp 0x140001a40&quot;,
+      &quot;0x140001c22: int3&quot;,
+      &quot;0x140001c23: int3&quot;
+    ]
+  },
+  &quot;section_anomalies_count&quot;: 0,
+  &quot;yara_packer_matches&quot;: [],
+  &quot;recommended_playbook&quot;: &quot;native_pe_elf&quot;,
+  &quot;routing_reason&quot;: &quot;Detected unpacked native binary (native_pe).&quot;,
+  &quot;recommendations&quot;: [
+    &quot;No packer or VM protector detected. Proceed with `native_pe_elf` playbook (`scan_yara`, `analyze_capabilities`, `extract_strings_iocs`).&quot;
+  ],
+  &quot;cached&quot;: false
+}</pre></div></details><details class="ev-card" id="ev-ev_scan_yara_e026ac95d6"><summary><code class="ev-id">ev_scan_yara_e026ac95d6</code><span class="ev-tool">scan_yara</span><span class="ev-engine">yara-python (4.5.4)</span><span class="badge badge-ok">COMPLETE</span><span class="ev-dur">16 ms</span><span class="ev-time">21:33:47 UTC</span></summary><div class="ev-body"><div class="chip-row"><span class="badge badge-neutral">matches (0)</span><span class="badge badge-neutral">categories (5)</span><span class="badge badge-neutral">scan_diagnostics (4)</span></div><pre class="json-well">{
+  &quot;match_count&quot;: 0,
+  &quot;matched_rules&quot;: [],
+  &quot;categories&quot;: {},
+  &quot;mitre_attack&quot;: [],
+  &quot;rules_compiled&quot;: 55,
+  &quot;scan_time_ms&quot;: 16
+}</pre></div></details><details class="ev-card" id="ev-ev_analyze_capabilities_2c73b07a84"><summary><code class="ev-id">ev_analyze_capabilities_2c73b07a84</code><span class="ev-tool">analyze_capabilities</span><span class="ev-engine">flare-capa (capa 10.0.0)</span><span class="badge badge-ok">COMPLETE</span><span class="ev-dur">7139 ms</span><span class="ev-time">21:33:54 UTC</span></summary><div class="ev-body"><div class="chip-row"><span class="badge badge-neutral">capabilities (4)</span><span class="badge badge-neutral">attck_techniques (2)</span><span class="badge badge-neutral">mbc_behaviors (3)</span><span class="badge badge-neutral">rule_matches (4)</span></div><pre class="json-well">{
+  &quot;capabilities_count&quot;: 4,
+  &quot;attck_count&quot;: 2,
+  &quot;mbc_count&quot;: 3,
+  &quot;top_capabilities&quot;: [
+    &quot;initialize Winsock library&quot;,
+    &quot;query environment variable&quot;,
+    &quot;terminate process&quot;,
+    &quot;parse PE header&quot;
+  ],
+  &quot;attck_ids&quot;: [
+    &quot;T1082&quot;,
+    &quot;T1129&quot;
+  ],
+  &quot;mbc_ids&quot;: [
+    &quot;C0001.009&quot;,
+    &quot;C0018&quot;,
+    &quot;E1082&quot;
+  ],
+  &quot;extractor&quot;: &quot;VivisectFeatureExtractor&quot;,
+  &quot;cached&quot;: false
+}</pre></div></details><details class="ev-card" id="ev-ev_extract_strings_iocs_07eb97ee3b"><summary><code class="ev-id">ev_extract_strings_iocs_07eb97ee3b</code><span class="ev-tool">extract_strings_iocs</span><span class="ev-engine">native_utf8_utf16_extractor (pure-python-v2)</span><span class="badge badge-ok">COMPLETE</span><span class="ev-dur">1546 ms</span><span class="ev-time">21:33:56 UTC</span></summary><div class="ev-body"><div class="chip-row"><span class="badge badge-neutral">iocs (1)</span><span class="badge badge-neutral">decoded_strings (0)</span><span class="badge badge-neutral">stack_strings (0)</span><span class="badge badge-neutral">static_strings (157)</span><span class="badge badge-neutral">interesting_strings (1)</span></div><pre class="json-well">{
+  &quot;engine&quot;: &quot;native_utf8_utf16_extractor&quot;,
+  &quot;static_count&quot;: 157,
+  &quot;stack_count&quot;: 0,
+  &quot;decoded_count&quot;: 0,
+  &quot;interesting_count&quot;: 1,
+  &quot;ioc_total&quot;: 1,
+  &quot;ioc_counts_by_type&quot;: {
+    &quot;ipv4&quot;: 1
+  },
+  &quot;sample_iocs&quot;: [
+    {
+      &quot;type&quot;: &quot;ipv4&quot;,
+      &quot;value&quot;: &quot;5.1.0.0&quot;,
+      &quot;source&quot;: &quot;static&quot;,
+      &quot;scope&quot;: &quot;public&quot;
+    }
+  ],
+  &quot;top_decoding_functions&quot;: [],
+  &quot;fast_path&quot;: false,
+  &quot;cached&quot;: false
+}</pre></div></details><details class="ev-card" id="ev-ev_list_code_units_7d3afe4f0c"><summary><code class="ev-id">ev_list_code_units_7d3afe4f0c</code><span class="ev-tool">list_code_units</span><span class="ev-engine">radare2 (radare2 6.2.6 +1 abi:174 @ windows-x86_64)</span><span class="badge badge-ok">COMPLETE</span><span class="ev-dur">515 ms</span><span class="ev-time">21:33:56 UTC</span></summary><div class="ev-body"><div class="chip-row"><span class="badge badge-neutral">units (24)</span><span class="badge badge-neutral">suspicious_units (8)</span><span class="badge badge-neutral">entry_points (1)</span></div><pre class="json-well">{
+  &quot;engine&quot;: &quot;radare2&quot;,
+  &quot;target_kind&quot;: &quot;native_pe&quot;,
+  &quot;total_units&quot;: 24,
+  &quot;filtered_units&quot;: 24,
+  &quot;entry_points_count&quot;: 1,
+  &quot;suspicious_units_count&quot;: 8,
+  &quot;sort_by&quot;: &quot;relevance&quot;,
+  &quot;entry_points&quot;: [
+    {
+      &quot;unit_id&quot;: &quot;0x140001c10&quot;,
+      &quot;name&quot;: &quot;entry0&quot;,
+      &quot;address&quot;: &quot;0x140001c10&quot;,
+      &quot;size&quot;: 482
+    }
+  ],
+  &quot;fast_path&quot;: false,
+  &quot;cached&quot;: false
+}</pre></div></details></div>
+</section>
+
+  
+<section class="panel" id="sec-notes">
+  <div class="panel-head">
+    <h2>Analyst Notes &amp; Open Questions</h2>
+  </div>
+  <div class="sub-block"><h3>Analyst Notes (1)</h3><ul class="note-list"><li><code class="nid">note_001</code> <span class="badge badge-neutral">detection</span> <span class="note-text">Regenerated in Block 11 with deep PE forensic header (UTC Timestamp, UAC Manifest, VersionInfo, Authenticode, TLS Callbacks, Imphash).</span></li></ul></div>
+  <div class="sub-block"><h3>Open Questions (1)</h3><ul class="question-list"><li>Confirm detached WinSxS catalog hash against trusted golden OS baseline?</li></ul></div>
+</section>
+
+  <footer class="report-footer">
+    <span>ReAtlas v0.1.0 — Defensive Reverse Engineering &amp; Forensic Triage</span>
+    <span>Generated 2026-12-10 21:33:56 UTC | Offline self-contained artifact</span>
+  </footer>
+</div>
+
+<script type="application/json" id="reatlas-iocs-json">["5.1.0.0"]</script>
+<script>
+
+(function () {
+  function copyText(text, btn) {
+    if (!text) return;
+    function flash() {
+      if (!btn) return;
+      var orig = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = orig; }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(function () {
+        fallbackCopy(text);
+        flash();
+      });
+    } else {
+      fallbackCopy(text);
+      flash();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Print / Save PDF
+  var btnPrint = document.getElementById('btn-print');
+  if (btnPrint) {
+    btnPrint.addEventListener('click', function () { window.print(); });
+  }
+
+  // Copy buttons (hashes & single IOC rows)
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy') || '', btn);
+    });
+  });
+
+  // Copy All IOCs
+  var btnAllIocs = document.getElementById('btn-copy-all-iocs');
+  if (btnAllIocs) {
+    btnAllIocs.addEventListener('click', function () {
+      var dataEl = document.getElementById('reatlas-iocs-json');
+      if (!dataEl) return;
+      try {
+        var list = JSON.parse(dataEl.textContent || '[]');
+        copyText(list.join('\n'), btnAllIocs);
+      } catch (e) {}
+    });
+  }
+
+  // IOC instant search + type filter
+  var iocSearch = document.getElementById('ioc-search');
+  var iocType = document.getElementById('ioc-type-filter');
+  var iocRows = Array.prototype.slice.call(document.querySelectorAll('.ioc-row'));
+  var iocCountEl = document.getElementById('ioc-visible-count');
+
+  function filterIocs() {
+    var q = (iocSearch ? iocSearch.value : '').trim().toLowerCase();
+    var t = iocType ? iocType.value : 'all';
+    var visible = 0;
+    iocRows.forEach(function (row) {
+      var rType = row.getAttribute('data-ioc-type') || '';
+      var rHay = row.getAttribute('data-ioc-search') || '';
+      var ok = (t === 'all' || rType === t) && (!q || rHay.indexOf(q) !== -1);
+      row.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    if (iocCountEl) {
+      iocCountEl.textContent = visible + ' / ' + iocRows.length + ' shown';
+    }
+  }
+  if (iocSearch) iocSearch.addEventListener('input', filterIocs);
+  if (iocType) iocType.addEventListener('change', filterIocs);
+
+  // Epistemic finding filters (kind + severity)
+  var activeKind = 'all';
+  var sevSelect = document.getElementById('severity-filter');
+  var findingCards = Array.prototype.slice.call(document.querySelectorAll('.finding-card'));
+  var fndCountEl = document.getElementById('finding-visible-count');
+
+  function filterFindings() {
+    var sev = sevSelect ? sevSelect.value : 'all';
+    var visible = 0;
+    findingCards.forEach(function (card) {
+      var k = card.getAttribute('data-kind') || '';
+      var s = card.getAttribute('data-severity') || '';
+      var ok = (activeKind === 'all' || k === activeKind) && (sev === 'all' || s === sev);
+      card.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    if (fndCountEl) {
+      fndCountEl.textContent = visible + ' / ' + findingCards.length + ' shown';
+    }
+  }
+
+  document.querySelectorAll('[data-filter-kind]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeKind = btn.getAttribute('data-filter-kind') || 'all';
+      document.querySelectorAll('[data-filter-kind]').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      filterFindings();
+    });
+  });
+  if (sevSelect) sevSelect.addEventListener('change', filterFindings);
+
+  // Evidence Anchor Bridge: click evidence_id chip -> smooth scroll + expand + highlight
+  document.querySelectorAll('.ev-chip[data-ev-target]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var targetId = chip.getAttribute('data-ev-target');
+      if (!targetId) return;
+      var card = document.getElementById(targetId);
+      if (!card) return;
+      card.open = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('.ev-card.ev-highlight').forEach(function (c) { c.classList.remove('ev-highlight'); });
+      card.classList.add('ev-highlight');
+      setTimeout(function () { card.classList.remove('ev-highlight'); }, 2600);
+    });
+  });
+
+  // Expand / Collapse all evidence cards
+  var btnExp = document.getElementById('btn-expand-ev');
+  var btnCol = document.getElementById('btn-collapse-ev');
+  if (btnExp) {
+    btnExp.addEventListener('click', function () {
+      document.querySelectorAll('.ev-card').forEach(function (c) { c.open = true; });
+    });
+  }
+  if (btnCol) {
+    btnCol.addEventListener('click', function () {
+      document.querySelectorAll('.ev-card').forEach(function (c) { c.open = false; });
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-10 19:30:21 UTC",
+  "fast_mode": false,
+  "total_duration_sec": 275.93,
+  "environment": {
+    "platform": "Windows-10-10.0.19044-SP0",
+    "python_version": "3.12.10",
+    "reatlas_version": "0.1.0"
+  },
+  "experiment_a_catalog_overhead": {
+    "token_formula": "approx_tokens = round(chars / 4)",
+    "reatlas": {
+      "available": true,
+      "repo": "ReAtlas (live)",
+      "method": "Live `create_mcp_server().list_tools()` compact JSON serialization",
+      "tools_count": 14,
+      "prompts_count": 7,
+      "schema_bytes": 9569,
+      "schema_chars": 9569,
+      "approx_tokens": 2392,
+      "avg_bytes_per_tool": 683.5
+    },
+    "arkana": {
+      "available": true,
+      "repo": "JameZUK/Arkana",
+      "method": "Static Python AST scan of @tool_decorator in refs/Arkana/arkana/mcp/",
+      "files_scanned": 82,
+      "tools_count": 308,
+      "schema_bytes": 315577,
+      "schema_chars": 315221,
+      "approx_tokens": 78805,
+      "avg_bytes_per_tool": 1024.6
+    },
+    "reversecore_mcp": {
+      "available": true,
+      "repo": "sjkim1127/Reversecore_MCP",
+      "method": "Static Python AST scan of @mcp.tool & mcp_server.tool(...) registrations in refs/Reversecore_MCP/reversecore_mcp/tools/",
+      "files_scanned": 107,
+      "tools_count": 195,
+      "schema_bytes": 174790,
+      "schema_chars": 174722,
+      "approx_tokens": 43680,
+      "avg_bytes_per_tool": 896.4
+    },
+    "comparisons": {
+      "arkana": {
+        "tools_ratio": 22.0,
+        "token_reduction_pct": 96.96,
+        "bytes_saved": 306008,
+        "tokens_saved": 76413
+      },
+      "reversecore_mcp": {
+        "tools_ratio": 13.93,
+        "token_reduction_pct": 94.52,
+        "bytes_saved": 165221,
+        "tokens_saved": 41288
+      }
+    }
+  },
+  "experiment_b_context_economy": {
+    "fast_mode": false,
+    "targets": [
+      {
+        "target": "hostname.exe",
+        "size_bytes": 14848,
+        "tools": [
+          {
+            "tool": "triage_binary",
+            "ok": true,
+            "evidence_id": "ev_triage_binary_e3f4b3c39a",
+            "engine": "lief",
+            "raw_evidence_bytes": 6662,
+            "raw_facets_bytes": 5156,
+            "raw_tokens": 1666,
+            "envelope_bytes": 1584,
+            "envelope_chars": 1584,
+            "envelope_tokens": 396,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 5078,
+            "reduction_pct": 76.22
+          },
+          {
+            "tool": "detect_protections",
+            "ok": true,
+            "evidence_id": "ev_detect_protections_5b0ccd5d41",
+            "engine": "diec",
+            "raw_evidence_bytes": 3475,
+            "raw_facets_bytes": 2128,
+            "raw_tokens": 869,
+            "envelope_bytes": 1441,
+            "envelope_chars": 1441,
+            "envelope_tokens": 360,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 2034,
+            "reduction_pct": 58.53
+          },
+          {
+            "tool": "analyze_capabilities",
+            "ok": true,
+            "evidence_id": "ev_analyze_capabilities_10acb740e7",
+            "engine": "flare-capa",
+            "raw_evidence_bytes": 2759,
+            "raw_facets_bytes": 1739,
+            "raw_tokens": 690,
+            "envelope_bytes": 1116,
+            "envelope_chars": 1116,
+            "envelope_tokens": 279,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 1643,
+            "reduction_pct": 59.55
+          },
+          {
+            "tool": "extract_strings_iocs",
+            "ok": true,
+            "evidence_id": "ev_extract_strings_iocs_77b156d903",
+            "engine": "flare-floss",
+            "raw_evidence_bytes": 20249,
+            "raw_facets_bytes": 18687,
+            "raw_tokens": 5062,
+            "envelope_bytes": 1650,
+            "envelope_chars": 1650,
+            "envelope_tokens": 412,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 18599,
+            "reduction_pct": 91.85
+          },
+          {
+            "tool": "list_code_units",
+            "ok": true,
+            "evidence_id": "ev_list_code_units_a8504aa12f",
+            "engine": "radare2",
+            "raw_evidence_bytes": 9805,
+            "raw_facets_bytes": 8867,
+            "raw_tokens": 2451,
+            "envelope_bytes": 7542,
+            "envelope_chars": 7542,
+            "envelope_tokens": 1886,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 2263,
+            "reduction_pct": 23.08
+          },
+          {
+            "tool": "inspect_code",
+            "ok": true,
+            "evidence_id": "ev_inspect_code_9049271b0c",
+            "engine": "radare2",
+            "raw_evidence_bytes": 19969,
+            "raw_facets_bytes": 16385,
+            "raw_tokens": 4992,
+            "envelope_bytes": 6218,
+            "envelope_chars": 6218,
+            "envelope_tokens": 1554,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 13751,
+            "reduction_pct": 68.86
+          }
+        ],
+        "total_raw_bytes": 62919,
+        "total_envelope_bytes": 19551,
+        "total_raw_tokens": 15730,
+        "total_envelope_tokens": 4887,
+        "reduction_pct": 68.93
+      },
+      {
+        "target": "whoami.exe",
+        "size_bytes": 73728,
+        "tools": [
+          {
+            "tool": "triage_binary",
+            "ok": true,
+            "evidence_id": "ev_triage_binary_892324e72a",
+            "engine": "lief",
+            "raw_evidence_bytes": 10281,
+            "raw_facets_bytes": 8779,
+            "raw_tokens": 2570,
+            "envelope_bytes": 1580,
+            "envelope_chars": 1580,
+            "envelope_tokens": 395,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 8701,
+            "reduction_pct": 84.63
+          },
+          {
+            "tool": "detect_protections",
+            "ok": true,
+            "evidence_id": "ev_detect_protections_57a916c93b",
+            "engine": "diec",
+            "raw_evidence_bytes": 3474,
+            "raw_facets_bytes": 2129,
+            "raw_tokens": 868,
+            "envelope_bytes": 1439,
+            "envelope_chars": 1439,
+            "envelope_tokens": 360,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 2035,
+            "reduction_pct": 58.58
+          },
+          {
+            "tool": "analyze_capabilities",
+            "ok": true,
+            "evidence_id": "ev_analyze_capabilities_4d86e595f7",
+            "engine": "flare-capa",
+            "raw_evidence_bytes": 4172,
+            "raw_facets_bytes": 3042,
+            "raw_tokens": 1043,
+            "envelope_bytes": 1226,
+            "envelope_chars": 1226,
+            "envelope_tokens": 306,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 2946,
+            "reduction_pct": 70.61
+          },
+          {
+            "tool": "extract_strings_iocs",
+            "ok": true,
+            "evidence_id": "ev_extract_strings_iocs_616827fa5b",
+            "engine": "flare-floss",
+            "raw_evidence_bytes": 80237,
+            "raw_facets_bytes": 78751,
+            "raw_tokens": 20059,
+            "envelope_bytes": 1574,
+            "envelope_chars": 1574,
+            "envelope_tokens": 394,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 78663,
+            "reduction_pct": 98.04
+          },
+          {
+            "tool": "list_code_units",
+            "ok": true,
+            "evidence_id": "ev_list_code_units_df8df2ee77",
+            "engine": "radare2",
+            "raw_evidence_bytes": 70763,
+            "raw_facets_bytes": 69819,
+            "raw_tokens": 17691,
+            "envelope_bytes": 4921,
+            "envelope_chars": 4921,
+            "envelope_tokens": 1230,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 65842,
+            "reduction_pct": 93.05
+          },
+          {
+            "tool": "inspect_code",
+            "ok": true,
+            "evidence_id": "ev_inspect_code_9e7d829afb",
+            "engine": "radare2",
+            "raw_evidence_bytes": 19893,
+            "raw_facets_bytes": 16329,
+            "raw_tokens": 4973,
+            "envelope_bytes": 6198,
+            "envelope_chars": 6198,
+            "envelope_tokens": 1550,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 13695,
+            "reduction_pct": 68.84
+          }
+        ],
+        "total_raw_bytes": 188820,
+        "total_envelope_bytes": 16938,
+        "total_raw_tokens": 47204,
+        "total_envelope_tokens": 4235,
+        "reduction_pct": 91.03
+      },
+      {
+        "target": "synthetic_multilayer_ps1.ps1",
+        "size_bytes": 1704,
+        "tools": [
+          {
+            "tool": "triage_binary",
+            "ok": true,
+            "evidence_id": "ev_triage_binary_e1482ce15a",
+            "engine": "script_triage",
+            "raw_evidence_bytes": 2087,
+            "raw_facets_bytes": 559,
+            "raw_tokens": 522,
+            "envelope_bytes": 1449,
+            "envelope_chars": 1449,
+            "envelope_tokens": 362,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 638,
+            "reduction_pct": 30.57
+          },
+          {
+            "tool": "detect_protections",
+            "ok": true,
+            "evidence_id": "ev_detect_protections_fd24131612",
+            "engine": "diec",
+            "raw_evidence_bytes": 2102,
+            "raw_facets_bytes": 866,
+            "raw_tokens": 526,
+            "envelope_bytes": 1330,
+            "envelope_chars": 1330,
+            "envelope_tokens": 332,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 772,
+            "reduction_pct": 36.73
+          },
+          {
+            "tool": "extract_strings_iocs",
+            "ok": true,
+            "evidence_id": "ev_extract_strings_iocs_7a27926e07",
+            "engine": "native_utf8_utf16_extractor",
+            "raw_evidence_bytes": 4277,
+            "raw_facets_bytes": 2910,
+            "raw_tokens": 1069,
+            "envelope_bytes": 1455,
+            "envelope_chars": 1455,
+            "envelope_tokens": 364,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 2822,
+            "reduction_pct": 65.98
+          },
+          {
+            "tool": "list_code_units",
+            "ok": true,
+            "evidence_id": "ev_list_code_units_1c3ea69d53",
+            "engine": "static_script_analyzer",
+            "raw_evidence_bytes": 8399,
+            "raw_facets_bytes": 5254,
+            "raw_tokens": 2100,
+            "envelope_bytes": 4732,
+            "envelope_chars": 4732,
+            "envelope_tokens": 1183,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 3667,
+            "reduction_pct": 43.66
+          },
+          {
+            "tool": "inspect_code",
+            "ok": true,
+            "evidence_id": "ev_inspect_code_10756475bd",
+            "engine": "static_script_analyzer",
+            "raw_evidence_bytes": 1812,
+            "raw_facets_bytes": 343,
+            "raw_tokens": 453,
+            "envelope_bytes": 1683,
+            "envelope_chars": 1683,
+            "envelope_tokens": 421,
+            "within_8kb_soft_cap": true,
+            "within_32kb_hard_cap": true,
+            "bytes_saved": 129,
+            "reduction_pct": 7.12
+          }
+        ],
+        "total_raw_bytes": 18677,
+        "total_envelope_bytes": 10649,
+        "total_raw_tokens": 4670,
+        "total_envelope_tokens": 2662,
+        "reduction_pct": 42.98
+      }
+    ],
+    "overall": {
+      "total_raw_bytes": 270416,
+      "total_envelope_bytes": 47138,
+      "bytes_saved": 223278,
+      "total_raw_tokens": 67604,
+      "total_envelope_tokens": 11784,
+      "tokens_saved": 55820,
+      "reduction_pct": 82.57,
+      "all_envelopes_within_budget": true
+    }
+  },
+  "experiment_c_latency_speedup": {
+    "fast_mode": false,
+    "target": "hostname.exe",
+    "stages": [
+      {
+        "stage": "triage_binary (LIEF)",
+        "engine": "lief",
+        "cold_ms": 5914.84,
+        "cache_hit_ms": 73.08,
+        "cache_hit_confirmed": true,
+        "speedup_x": 80.94
+      },
+      {
+        "stage": "detect_protections (DIE 4.0)",
+        "engine": "diec",
+        "cold_ms": 969.18,
+        "cache_hit_ms": 84.48,
+        "cache_hit_confirmed": true,
+        "speedup_x": 11.47
+      },
+      {
+        "stage": "list_code_units (Radare2)",
+        "engine": "radare2",
+        "cold_ms": 488.38,
+        "cache_hit_ms": 43.15,
+        "cache_hit_confirmed": true,
+        "speedup_x": 11.32
+      },
+      {
+        "stage": "analyze_capabilities (Mandiant CAPA)",
+        "engine": "flare-capa",
+        "cold_ms": 9025.47,
+        "cache_hit_ms": 44.77,
+        "cache_hit_confirmed": true,
+        "speedup_x": 201.6
+      },
+      {
+        "stage": "extract_strings_iocs (Mandiant FLOSS)",
+        "engine": "flare-floss",
+        "cold_ms": 35771.92,
+        "cache_hit_ms": 294.3,
+        "cache_hit_confirmed": true,
+        "speedup_x": 121.55
+      }
+    ],
+    "ghidra_persistence": {
+      "skipped": false,
+      "cold_unit": "entry",
+      "warm_unit": "0x140001c10",
+      "cold_engine": "ghidra",
+      "warm_engine": "ghidra",
+      "cold_ms": 60152.69,
+      "warm_noanalysis_ms": 13055.84,
+      "cache_hit_ms": 40.72,
+      "warm_speedup_x": 4.61,
+      "cache_speedup_x": 1477.23,
+      "cold_ok": true,
+      "warm_ok": true,
+      "cache_hit_confirmed": true
+    }
+  },
+  "experiment_d_epistemic_security": {
+    "yara_28_rules_benign_check": {
+      "rules_compiled": 28,
+      "targets": [
+        {
+          "target": "hostname.exe",
+          "matches": 0,
+          "scan_time_ms": 15
+        },
+        {
+          "target": "whoami.exe",
+          "matches": 0,
+          "scan_time_ms": 0
+        }
+      ],
+      "total_false_positives": 0,
+      "fp_rate_pct": 0.0
+    },
+    "anti_hallucination_guards": {
+      "missing_evidence_id_blocked": true,
+      "missing_error_code": "VALIDATION_ERROR",
+      "forged_evidence_id_blocked": true,
+      "forged_error_code": "VALIDATION_ERROR"
+    },
+    "yara_gen_dual_validation": {
+      "ok": true,
+      "rule_name": "ReAtlas_Bench_AutoRule",
+      "duration_ms": 77,
+      "validation": {
+        "compiled": true,
+        "matched_target": true,
+        "benign_tested_count": 2,
+        "benign_tested_files": [
+          "HOSTNAME.EXE",
+          "whoami.exe"
+        ],
+        "skipped_same_target": [],
+        "benign_fp_count": 0,
+        "false_positives": [],
+        "tightening_rounds": 0,
+        "dropped_noisy_count": 0
+      }
+    }
+  }
+}

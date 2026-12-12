@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local engines / analysis state (never commit binaries or samples)
+tools/
+.reatlas/
+cases/
+samples/
+*.bin
+*.dmp
+*.exe
+*.dll
+*.sys
+!tests/fixtures/**
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

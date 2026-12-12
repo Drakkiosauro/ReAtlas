@@ -1,0 +1,95 @@
+# ReAtlas offline library fingerprints (Block 13, B3).
+# Each entry: id, name, kind (strings|rtti_namespace), required_any (at least one must match), patterns (bytes searched case-sensitively in the file),
+# min_hits (how many distinct patterns must match), version_regex (optional, applied to the file bytes),
+# source (where the literal comes from in the upstream project). Tag applied to matched code: library:<id>.
+# Non-FP policy: every entry is exercised by tests against benign System32 binaries (choice.exe, findstr.exe)
+# where none of these libraries exist; entries that cannot be detected reliably are listed under `not_detectable`.
+schema_version: "1.0"
+libraries:
+  - id: imgui
+    name: Dear ImGui
+    kind: strings
+    patterns: ["imgui.ini", "Dear ImGui", "##Tooltip_", "##Popup_", "ImGuiWindow"]
+    required_any: ["imgui.ini", "Dear ImGui"]
+    min_hits: 2
+    source: "ocornut/imgui imgui.cpp (default IniFilename 'imgui.ini', '##Tooltip_%02d', 'Dear ImGui Metrics/Debugger')"
+  - id: nlohmann_json
+    name: nlohmann::json
+    kind: strings
+    patterns: ["[json.exception.", "parse_error", "type_error", "out_of_range", "invalid_iterator"]
+    required_any: ["[json.exception."]
+    min_hits: 2
+    source: "nlohmann/json exceptions.hpp (exception::name builds '[json.exception.' + ename + '.' + id + ']')"
+  - id: libcurl
+    name: libcurl
+    kind: strings
+    patterns: ["libcurl/", "CURLOPT_", "curl_easy_", "Curl_", "A libcurl function was given a bad argument"]
+    required_any: ["libcurl/", "curl_easy_"]
+    min_hits: 2
+    version_regex: "libcurl/(\\d+\\.\\d+\\.\\d+)"
+    source: "curl/curl lib/version.c ('libcurl/' version prefix) and lib/strerror.c (curl_easy_strerror texts)"
+  - id: openssl
+    name: OpenSSL
+    kind: strings
+    patterns: ["OpenSSL 1.", "OpenSSL 3.", "ssl/statem/", "crypto/evp/", "SSL_CTX_new"]
+    required_any: ["OpenSSL 1.", "OpenSSL 3."]
+    min_hits: 2
+    version_regex: "OpenSSL (\\d+\\.\\d+\\.\\d+[a-z]?)"
+    source: "openssl/openssl OPENSSL_VERSION_TEXT ('OpenSSL x.y.z  dd Mon yyyy') and __FILE__ paths in ERR_raise"
+  - id: boringssl
+    name: BoringSSL
+    kind: strings
+    patterns: ["BoringSSL", "third_party/boringssl"]
+    min_hits: 1
+    source: "google/boringssl include/openssl/crypto.h (OPENSSL_VERSION_TEXT 'BoringSSL')"
+  - id: zlib
+    name: zlib
+    kind: strings
+    patterns: [" inflate ", " deflate ", "Mark Adler", "Jean-loup Gailly", "incorrect header check", "invalid distance too far back"]
+    required_any: ["Mark Adler", "Jean-loup Gailly"]
+    min_hits: 3
+    version_regex: "(?:in|de)flate (\\d+\\.\\d+(?:\\.\\d+)*) Copyright"
+    source: "madler/zlib inftrees.c (inflate_copyright), deflate.c (deflate_copyright), inflate.c error messages"
+  - id: mbedtls
+    name: Mbed TLS
+    kind: strings
+    patterns: ["mbedtls", "MBEDTLS_", "SSL - ", "X509 - ", "MPI - "]
+    required_any: ["mbedtls", "MBEDTLS_"]
+    min_hits: 2
+    source: "Mbed-TLS/mbedtls library/error.c (mbedtls_strerror texts prefixed 'SSL - ', 'X509 - ', 'MPI - ')"
+  - id: cpr
+    name: cpr (C++ Requests)
+    kind: rtti_namespace
+    patterns: ["@cpr@@"]
+    min_hits: 1
+    source: "libcpr/cpr — all public classes live in namespace cpr (RTTI '.?AV...@cpr@@')"
+  - id: boost
+    name: Boost
+    kind: rtti_namespace
+    patterns: ["@boost@@"]
+    min_hits: 1
+    source: "boostorg — classes in namespace boost (RTTI '.?AV...@boost@@')"
+  - id: spdlog
+    name: spdlog
+    kind: rtti_namespace
+    patterns: ["@spdlog@@"]
+    min_hits: 1
+    source: "gabime/spdlog — classes in namespace spdlog (RTTI '.?AV...@spdlog@@')"
+  - id: lua
+    name: Lua
+    kind: strings
+    patterns: ["$LuaVersion: ", "Lua.org, PUC-Rio", "attempt to call a nil value", "lua_"]
+    required_any: ["$LuaVersion: ", "Lua.org, PUC-Rio"]
+    min_hits: 2
+    version_regex: "Lua (\\d+\\.\\d+(?:\\.\\d+)?)"
+    source: "lua/lua lapi.c (lua_ident '$LuaVersion: Lua x.y.z  Copyright (C) ... Lua.org, PUC-Rio $')"
+  - id: minhook
+    name: MinHook
+    kind: strings
+    patterns: ["MH_ERROR_ALREADY_INITIALIZED", "MH_ERROR_NOT_INITIALIZED", "MH_ERROR_ALREADY_CREATED", "MH_ERROR_NOT_EXECUTABLE"]
+    min_hits: 2
+    source: "TsudaKageyu/minhook src/hook.c (MH_StatusToString returns the status enum names as literals)"
+not_detectable:
+  - id: xorstr
+    name: xorstr (JustasMasiulis)
+    reason: "Compile-time string encryption leaves no literals; its instruction pattern (immediate loads + (v)pxor) also occurs in normal SIMD code, so a static signature would be FP-prone. Not implemented; detect decrypt sites manually with code_workbench(find_instructions)."
