@@ -70,6 +70,7 @@ Daí saem algumas outras decisões:
 - Varredura de pasta: dá uma nota de 0 a 100 para cada arquivo suspeito e agrupa por imphash e por família YARA.
 - Uma base de conhecimento local que acha casos parecidos que você já analisou e reaproveita nomes de função, sempre marcados como inferência.
 - Relatórios em Markdown, HTML offline e STIX 2, além de um painel web simples, só de leitura (`reatlas ui`), que escuta apenas em 127.0.0.1.
+- Instalação dos motores externos com um comando só (`reatlas setup-tools`), com checksum conferido.
 
 <table>
   <tr>
@@ -95,6 +96,13 @@ Daí saem algumas outras decisões:
 | Vários artefatos | `hunt_directory`, `extract_embedded`, `diff_binaries` |
 
 Também tem sete prompts de playbook que guiam o agente por uma análise em fases: `playbook_native_pe_elf`, `playbook_packed_or_vm_protected`, `playbook_dotnet_assembly`, `playbook_android_apk`, `playbook_obfuscated_script`, `playbook_archive_or_extension` e `playbook_malware_triage_rapid`.
+
+## Novidades
+
+- **`reatlas setup-tools`**: baixa e organiza todos os motores externos (JDK 25, Ghidra, radare2, DIE, capa-rules/sigs, JADX, UPX, 7-Zip, ilspycmd) na pasta que o ReAtlas já procura. Mostra o plano antes, pula o que você já tem, confere o SHA-256 e retoma downloads que caíram.
+- **Emulação de função (opt-in)**: `code_workbench(action="emulate")` roda uma função PE x86/x64 no Unicorn, isolada e sem syscalls reais, e devolve o retorno, as APIs chamadas e as strings decifradas. Vem desligada, e só liga com `REATLAS_ENABLE_EMULATION=1`.
+- **JADX sem Java no sistema**: usa o JDK 25 baixado pelo `setup-tools`.
+- **README** com os requisitos completos e a tabela de motores.
 
 ## Como começar
 
