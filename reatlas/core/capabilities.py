@@ -74,6 +74,7 @@ class CapabilityRegistry:
         "dnfile": ("dnfile", "dnfile"),
         "dncil": ("dncil", "dncil"),
         "mcp": ("mcp", "mcp"),
+        "unicorn": ("unicorn", "unicorn"),  # optional [emu] extra; only used by opt-in emulation
     }
 
     _ALL_ENGINE_KEYS: tuple[str, ...] = (
@@ -98,6 +99,7 @@ class CapabilityRegistry:
         "floss_cli",
         "capa_rules",
         "capa_sigs",
+        "unicorn",
     )
 
     def __init__(self, config: ReAtlasConfig | None = None) -> None:

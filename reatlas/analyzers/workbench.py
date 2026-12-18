@@ -5,7 +5,8 @@ Relational actions (xrefs_to, xrefs_from, callgraph, call_path, string_refs, res
 resolve-by-address) only need LIEF + Capstone and also work on packed targets. Annotation actions persist to
 `<case_dir>/annotations.json` and are overlaid on every later `inspect_code`, `list_code_units` and workbench result.
 
-Nothing here executes the target: all analysis is static.
+Nothing here executes the target, with ONE opt-in exception: `emulate` (Block 13, E1) runs a single function inside the
+Unicorn CPU emulator. It is disabled unless the operator sets REATLAS_ENABLE_EMULATION=1 (see analyzers/emulator.py).
 """
 
 from __future__ import annotations
@@ -30,6 +31,7 @@ from reatlas.core.capabilities import CapabilityRegistry
 from reatlas.core.config import ReAtlasConfig, get_config
 from reatlas.core.lief_io import lief_parse_quiet
 from reatlas.core.schemas import Case, CompletenessStatus, Evidence, Provenance, build_facet_index
+from reatlas.core.security import FeatureDisabledError
 from reatlas.state.annotations import AnnotationStore, norm_addr
 from reatlas.state.cache import ArtifactCache
 from reatlas.state.case_store import CaseStore, atomic_write_text
@@ -38,7 +40,8 @@ from reatlas.state.evidence_store import EvidenceStore
 NAV_ACTIONS = ("xrefs_to", "xrefs_from", "callgraph", "call_path", "string_refs")
 BYTE_ACTIONS = ("find_bytes", "find_instructions", "read_bytes", "resolve")
 ANNOTATION_ACTIONS = ("rename", "comment", "bookmark", "tag", "list_annotations", "export_annotations")
-ALL_ACTIONS = NAV_ACTIONS + BYTE_ACTIONS + ANNOTATION_ACTIONS
+EMULATION_ACTIONS = ("emulate",)  # opt-in only (REATLAS_ENABLE_EMULATION=1); runs target code inside Unicorn
+ALL_ACTIONS = NAV_ACTIONS + BYTE_ACTIONS + ANNOTATION_ACTIONS + EMULATION_ACTIONS
 _MAX_READ = 4096
 _HEXPAT_TOKEN_RE = re.compile(r"^(?:[0-9A-Fa-f]{2}|\?\?|\?)$")
 _REG_RE = (
@@ -193,6 +196,8 @@ class CodeWorkbench:
             raise ValueError(f"Unsupported code_workbench action '{action}'. Valid: {', '.join(ALL_ACTIONS)}.")
         if act in ANNOTATION_ACTIONS:
             return self._annotation_action(case, act, params)
+        if act in EMULATION_ACTIONS:
+            return self._emulate(case, params)
         t0 = time.monotonic()
         limitations: list[str] = []
         completeness = CompletenessStatus.COMPLETE
@@ -237,7 +242,8 @@ class CodeWorkbench:
 
     @staticmethod
     def _query(act: str, params: dict[str, Any]) -> dict[str, Any]:
-        keep = ("target", "source", "pattern", "address", "offset", "size", "depth", "direction", "filter")
+        keep = ("target", "source", "pattern", "address", "offset", "size", "depth", "direction", "filter",
+                "args", "convention", "max_instructions", "timeout_ms")
         return {k: params[k] for k in keep if params.get(k) not in (None, "")}
 
     def _evidence(self, case: Case, act: str, params: dict[str, Any], summary: dict[str, Any], facets: dict[str, Any],
@@ -571,6 +577,72 @@ class CodeWorkbench:
             if lab:
                 out["annotations"] = lab
         return out, {"resolution": [out]}, []
+
+    # ------------------------------------------------------------------ emulation (opt-in, E1)
+    def _emulate(self, case: Case, p: dict[str, Any]) -> Evidence:
+        from reatlas.analyzers import emulator
+
+        if not emulator.emulation_enabled(self.config):
+            raise FeatureDisabledError(emulator.disabled_message())
+        if emulator.unicorn_version() is None:
+            raise RuntimeError(
+                "REATLAS_ENABLE_EMULATION is set but the optional engine 'unicorn' is not installed. "
+                "Install it with `pip install \"reatlas[emu]\"` (or `uv pip install unicorn`) and restart."
+            )
+        t0 = time.monotonic()
+        target = Path(case.target.path)
+        raw = p.get("address") or p.get("target")
+        addr = parse_address(raw)
+        ann = self.annotations.load(case.case_id)
+        model, _, _ = self.get_model(case, allow_build=False)
+        if addr is None and raw:
+            if model is None and not case.target.is_packed_or_vm:
+                model, _, _ = self.get_model(case)
+            if model is not None:
+                c = model.resolve_target(str(raw))
+                if c and c[0].get("addr") is not None:
+                    addr = int(c[0]["addr"])
+        if addr is None:
+            raise ValueError("emulate needs 'address' (function VA 0x...) or a resolvable function name in 'target'.")
+        args = p.get("args") or []
+        if not isinstance(args, list):
+            args = [args]
+        report = emulator.FunctionEmulator(target).run(
+            addr, args=args, convention=p.get("convention"), max_instructions=p.get("max_instructions"),
+            timeout_ms=p.get("timeout_ms"),
+        )
+        lims = list(report.pop("limitations", []))
+        api_calls = report.pop("api_calls", [])
+        written = report.pop("written_ranges", [])
+        strings = report.pop("decoded_strings", [])
+        trace = report.pop("trace_tail", [])
+        summary: dict[str, Any] = {
+            "action": "emulate",
+            "query": self._query("emulate", {**p, "address": hex(addr)}),
+            **report,
+            "epistemic_kind": "inference",
+            "api_calls_preview": [f"{c['api']}({', '.join(c['args'][:4])}) -> {c['returned']}" for c in api_calls[:15]],
+            "written_ranges_count": len(written),
+            "written_ranges_preview": [
+                {k: w[k] for k in ("va", "size", "region", "ascii_preview") if k in w} | (
+                    {"strings": w["strings"][:3]} if w.get("strings") else {})
+                for w in written[:10]
+            ],
+            "decoded_strings_preview": [s["string"][:120] for s in strings[:15]],
+            "trace_tail_preview": trace[-12:],
+            "results_count": len(written),
+        }
+        if model is not None:
+            fs = model.function_start_for(addr)
+            if fs is not None:
+                summary["function"] = self._fn_label(case, model, fs, ann)
+        if case.target.is_packed_or_vm and not case.target.is_memory_dump:
+            lims.append("Packed/VM target: emulating protector code; prefer a memory-dump child case for payload logic.")
+        facets = {"results": written, "api_calls": api_calls, "strings": strings, "trace": trace}
+        completeness = CompletenessStatus.COMPLETE if report.get("returned") else CompletenessStatus.PARTIAL
+        return self._evidence(case, "emulate", {**p, "address": hex(addr)}, summary, facets,
+                              engine=str(report.get("engine") or "unicorn"), completeness=completeness,
+                              limitations=lims, t0=t0)
 
     # ------------------------------------------------------------------ annotations
     def _annotation_action(self, case: Case, act: str, p: dict[str, Any]) -> dict[str, Any]:

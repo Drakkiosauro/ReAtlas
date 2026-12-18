@@ -42,6 +42,10 @@ dev = [
 tlsh = [
     "py-tlsh>=4.7",
 ]
+# Opt-in isolated function emulation (code_workbench action=emulate). Also requires REATLAS_ENABLE_EMULATION=1.
+emu = [
+    "unicorn>=2.0",
+]
 
 [project.scripts]
 reatlas = "reatlas.cli.app:main"

@@ -464,7 +464,7 @@ def cmd_reputation(
 # ----------------------------------------------------------------------
 @app.command("wb")
 def cmd_workbench(
-    action: str = typer.Argument(..., help="xrefs_to|xrefs_from|callgraph|call_path|find_bytes|find_instructions|read_bytes|resolve|string_refs|rename|comment|bookmark|tag|list_annotations|export_annotations"),
+    action: str = typer.Argument(..., help="xrefs_to|xrefs_from|callgraph|call_path|find_bytes|find_instructions|read_bytes|resolve|string_refs|rename|comment|bookmark|tag|list_annotations|export_annotations|emulate (opt-in: REATLAS_ENABLE_EMULATION=1)"),
     case_id: Optional[str] = typer.Option(None, "--case-id", help="Existing Case ID."),
     target_path: Optional[str] = typer.Option(None, "--target-path", help="Path to the target (opens/reuses a case)."),
     target: Optional[str] = typer.Option(None, "--target", help="Address, function, DLL!Import or string text."),
@@ -483,6 +483,10 @@ def cmd_workbench(
     in_loop: bool = typer.Option(False, "--in-loop", help="find_instructions: only matches followed by a backward branch."),
     evidence_id: Optional[str] = typer.Option(None, "--evidence-id", help="Evidence that motivated an annotation."),
     force: bool = typer.Option(False, "--force", help="Build the model even on packed/VM targets."),
+    arg: list[str] = typer.Option([], "--arg", help="emulate: function argument (int, 0x.., str:text, wstr:text, hex:.., buf:N); repeatable."),
+    convention: Optional[str] = typer.Option(None, "--convention", help="emulate: ms64 (x64) or cdecl|stdcall|fastcall|thiscall (x86)."),
+    max_instructions: Optional[int] = typer.Option(None, "--max-instructions", help="emulate: instruction cap (default 50000, max 1000000)."),
+    timeout_ms: Optional[int] = typer.Option(None, "--timeout-ms", help="emulate: wall-clock cap (default 5000, max 30000)."),
     limit: int = typer.Option(50, "--limit", help="Items per page."),
     as_json: bool = typer.Option(False, "--json", help="Emit canonical ToolEnvelope JSON."),
 ) -> None:
@@ -490,7 +494,8 @@ def cmd_workbench(
     env = _services().code_workbench(
         action=action, case_id=case_id, target_path=target_path, target=target, source=source, pattern=pattern,
         address=address, offset=offset, size=size, depth=depth, direction=direction, name=name, text=text,
-        tags=tag or None, format=fmt, filter=filter_, in_loop=in_loop, evidence_id=evidence_id, force=force, limit=limit,
+        tags=tag or None, format=fmt, filter=filter_, in_loop=in_loop, evidence_id=evidence_id, force=force,
+        args=arg or None, convention=convention, max_instructions=max_instructions, timeout_ms=timeout_ms, limit=limit,
     )
     _finish(env, as_json=as_json, renderer=render_analysis)
 

@@ -37,6 +37,10 @@ class PathSecurityError(ValueError):
     """Raised when a path fails containment, traversal, or syntax checks."""
 
 
+class FeatureDisabledError(RuntimeError):
+    """An opt-in feature (e.g. function emulation) was requested but the operator has not enabled it."""
+
+
 class FileLimitError(ValueError):
     """Raised when a file or decompressed payload exceeds configured safety bounds."""
 

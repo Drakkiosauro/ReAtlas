@@ -2413,6 +2413,10 @@ class ReAtlasServices:
         in_loop: bool = False,
         evidence_id: str | None = None,
         force: bool = False,
+        args: list[Any] | Any | None = None,
+        convention: str | None = None,
+        max_instructions: int | None = None,
+        timeout_ms: int | None = None,
         page_offset: int = 0,
         limit: int = 50,
     ) -> ToolEnvelope:
@@ -2429,7 +2433,8 @@ class ReAtlasServices:
                 "target": target, "source": source, "pattern": pattern, "address": address, "offset": offset,
                 "size": size, "depth": depth, "direction": direction, "name": name, "text": text, "tags": tags,
                 "kind": kind, "format": format, "filter": filter, "in_loop": in_loop, "evidence_id": evidence_id,
-                "force": force,
+                "force": force, "args": args, "convention": convention, "max_instructions": max_instructions,
+                "timeout_ms": timeout_ms,
             }
             res = self.workbench.run(case, action=action, params={k: v for k, v in params.items() if v not in (None, "")})
             if action in ("rename", "comment", "tag", "bookmark"):
@@ -2447,7 +2452,7 @@ class ReAtlasServices:
                 return ToolEnvelope(ok=True, tool="code_workbench", case_id=case.case_id,
                                     completeness=CompletenessStatus.COMPLETE, summary=summary, limitations=lims)
             ev = res
-            primary = next((f for f in ("results", "paths", "edges", "hexdump", "resolution") if f in ev.facets), None)
+            primary = next((f for f in ("results", "paths", "edges", "hexdump", "resolution", "api_calls") if f in ev.facets), None)
             page = None
             if primary and ev.facets.get(primary):
                 page = paginate_facet(ev, facet=primary, offset=page_offset, limit=limit, max_limit=self.config.max_page_limit)
@@ -3047,6 +3052,11 @@ def register_tools(server: Any, services: ReAtlasServices) -> list[str]:
             "- tag: {\"action\":\"tag\",\"case_id\":\"<id>\",\"address\":\"0x140003be8\",\"tags\":[\"crypto\",\"library:imgui\"]}\n"
             "- list_annotations: {\"action\":\"list_annotations\",\"case_id\":\"<id>\"}\n"
             "- export_annotations: format r2|ghidra_script|x64dbg|json. {\"action\":\"export_annotations\",\"case_id\":\"<id>\",\"format\":\"r2\"}\n"
+            "- emulate (OPT-IN, off by default; only the operator can enable it with REATLAS_ENABLE_EMULATION=1): runs ONE "
+            "function inside the Unicorn CPU emulator (isolated, API stubs, no real syscalls) and returns return value, "
+            "API calls, written memory and decoded strings. args: int | '0x..' | 'str:text' | 'wstr:text' | 'hex:..' | "
+            "'buf:N'. Results are `inference`. {\"action\":\"emulate\",\"case_id\":\"<id>\",\"address\":\"0x140001000\","
+            "\"args\":[\"buf:64\",\"hex:1f2e3d\",3],\"max_instructions\":50000}. If it returns FEATURE_DISABLED, do not retry.\n"
             "On packed/VM targets relational actions are refused (use a memory dump child case; force=true overrides)."
         ),
     )
@@ -3071,6 +3081,10 @@ def register_tools(server: Any, services: ReAtlasServices) -> list[str]:
         in_loop: bool = False,
         evidence_id: str | None = None,
         force: bool = False,
+        args: list[Any] | None = None,
+        convention: str | None = None,
+        max_instructions: int | None = None,
+        timeout_ms: int | None = None,
         page_offset: int = 0,
         limit: int = 50,
     ) -> dict[str, Any]:
@@ -3078,7 +3092,8 @@ def register_tools(server: Any, services: ReAtlasServices) -> list[str]:
             action=action, case_id=case_id, target_path=target_path, target=target, source=source, pattern=pattern,
             address=address, offset=offset, size=size, depth=depth, direction=direction, name=name, text=text,
             tags=tags, kind=kind, format=format, filter=filter, in_loop=in_loop, evidence_id=evidence_id,
-            force=force, page_offset=page_offset, limit=limit,
+            force=force, args=args, convention=convention, max_instructions=max_instructions, timeout_ms=timeout_ms,
+            page_offset=page_offset, limit=limit,
         ).model_dump(mode="json")
 
     return [

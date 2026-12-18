@@ -14,7 +14,7 @@ from reatlas.core.schemas import (
     ToolEnvelope,
     ToolError,
 )
-from reatlas.core.security import FileLimitError, PathSecurityError, TargetVanishedError
+from reatlas.core.security import FeatureDisabledError, FileLimitError, PathSecurityError, TargetVanishedError
 from reatlas.state.notebook import EvidenceAnchorError
 
 T = TypeVar("T")
@@ -94,6 +94,17 @@ def run_with_error_envelope(
             code="PATH_DENIED",
             message=str(exc),
             recovery_hint="Supply a valid local file path or ASCII identifier without traversal.",
+            case_id=case_id,
+        )
+    except FeatureDisabledError as exc:
+        return make_error_envelope(
+            tool_name,
+            code="FEATURE_DISABLED",
+            message=str(exc),
+            recovery_hint=(
+                "This feature is opt-in and can only be enabled by the human operator in the server environment. "
+                "Do not retry; continue with static analysis or ask the user whether they want to enable it."
+            ),
             case_id=case_id,
         )
     except (FileLimitError, RegexValidationError, EvidenceAnchorError, ValidationError, ValueError) as exc:

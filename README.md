@@ -27,11 +27,11 @@ O ReAtlas é um servidor MCP com CLI para engenharia reversa defensiva e triagem
 Por baixo, ele usa as ferramentas de análise estática de sempre: LIEF, pefile, capa e FLOSS da Mandiant, Detect It Easy, radare2, Ghidra headless, JADX, ILSpy e YARA. O agente só enxerga 19 ferramentas. Cada resultado vai para o disco como evidência, o modelo recebe um resumo curto e, se precisar de mais, pagina os dados completos. Nada do que está sendo analisado é executado.
 
 > [!IMPORTANT]
-> É uma ferramenta defensiva. Faz análise estática para triagem, criação de detecções e estudo de engenharia reversa. Não roda amostra e não foi feita para isso.
+> É uma ferramenta defensiva. Faz análise estática para triagem, criação de detecções e estudo de engenharia reversa. Não roda amostra e não foi feita para isso. A única exceção é a emulação de função (veja abaixo), que vem desligada e só liga se você quiser.
 
 ## Por que esse projeto existe
 
-Fiz o ReAtlas para ajudar a comunidade **Codenexus**. Ele não está perfeito. Tem arestas para aparar, alguns motores só foram testados de verdade no Windows e umas funções ainda estão pela metade (estão marcadas como pendentes no [`ARCHITECTURE.md`](ARCHITECTURE.md)). Pretendo atualizar sempre. Se algo quebrar ou parecer estranho, [abre uma issue](https://github.com/Drakkiosauro/ReAtlas/issues), que é justamente esse retorno que eu quero.
+Fiz o ReAtlas para ajudar a comunidade **Codenexus**. Ele não está perfeito. Tem arestas para aparar e alguns motores só foram testados de verdade no Windows. Pretendo atualizar sempre. Se algo quebrar ou parecer estranho, [abre uma issue](https://github.com/Drakkiosauro/ReAtlas/issues), que é justamente esse retorno que eu quero.
 
 ## O problema que eu queria resolver
 
@@ -63,6 +63,7 @@ Daí saem algumas outras decisões:
 - Capacidades do capa mapeadas para MITRE ATT&CK e MBC, com um caminho mais rápido via YARA para arquivos grandes.
 - Strings e IOCs com o FLOSS. Tem um classificador offline de legibilidade que separa texto de verdade de lixo cifrado, o que faz muita diferença em amostra protegida.
 - Uma bancada de código: listar e ranquear funções, descompilar sob demanda, xrefs, grafo de chamadas, caminho entre funções, busca de bytes e de instruções. Ele também reconhece bibliotecas (FLIRT, RTTI do MSVC, pclntab do Go, Rust) para você não perder tempo lendo a CRT. Dá para renomear e comentar, e depois exportar as anotações para o radare2 ou o Ghidra.
+- Emulação opcional de uma função no Unicorn, para ver na prática o que uma rotina faz (decifrar string, montar config). Vem desligada, e só você liga.
 - APK/DEX de Android, assemblies .NET, scripts ofuscados (PowerShell, JS, VBS, Python, batch) e pacotes ou extensões (`.vsix`, `.crx`, `.whl`, `.jar`, `.zip`).
 - 55 regras YARA escritas à mão. Ele também gera uma regra nova a partir das evidências de um caso e testa essa regra contra o alvo e contra um conjunto de arquivos benignos antes de te mostrar.
 - Diff entre variantes de binário, inclusive empacotado contra dump desempacotado.
@@ -99,6 +100,11 @@ Também tem sete prompts de playbook que guiam o agente por uma análise em fase
 
 Você precisa de Python 3.11 ou mais novo e do [`uv`](https://docs.astral.sh/uv/). Eu desenvolvo no Windows 10/11. O núcleo em Python deve funcionar em outros sistemas, mas foi no Windows que ele foi bem testado.
 
+> [!NOTE]
+> O `flare-floss` depende do `binary2strings`, que pode precisar do [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) para compilar no Windows. Se o `uv sync` falhar nesse pacote, instale o Build Tools e rode de novo.
+
+Só com isso todas as ferramentas já respondem. O que faltar cai numa alternativa mais limitada, e a resposta avisa. Para ter tudo completo (descompilação, xrefs, regras do capa etc.), veja os motores externos logo abaixo.
+
 ```bash
 git clone https://github.com/Drakkiosauro/ReAtlas.git
 cd ReAtlas
@@ -125,13 +131,36 @@ Os motores em Python funcionam de cara. Para ter descompilação e o resto, colo
 | Motor | Para que serve | Variável |
 |---|---|---|
 | Detect It Easy (`diec`) | detectar compilador e packer | `REATLAS_DIEC_PATH` |
-| radare2 | funções, xrefs, bancada | `REATLAS_TOOLS_DIR` |
+| radare2 | funções, xrefs, bancada | `REATLAS_R2_PATH` ou `REATLAS_TOOLS_DIR` |
 | Ghidra 12.x + JDK 25 | descompilação | `REATLAS_GHIDRA_HOME`, `REATLAS_GHIDRA_JAVA_HOME` |
 | capa-rules / capa-sigs | regras do capa e assinaturas FLIRT | `REATLAS_CAPA_RULES_DIR`, `REATLAS_CAPA_SIGS_DIR` |
 | JADX | descompilar APK | `REATLAS_JADX_PATH` |
 | ilspycmd | descompilar .NET | `REATLAS_ILSPY_PATH` |
+| `upx`, `7z`, `pycdc` | mais extratores no `extract_embedded` | `PATH` |
+| `unicorn` (extra `emu`) | emulação de função, opt-in | `REATLAS_ENABLE_EMULATION=1` |
+
+Rode `uv run reatlas doctor` para ver o que ele achou e o que ainda falta.
 
 Os casos e a base de conhecimento ficam em `~/.reatlas` (dá para mudar com `REATLAS_HOME`). A consulta de reputação online fica desligada até você definir `REATLAS_VT_API_KEY` ou `REATLAS_MB_API_KEY`, e mesmo assim só o hash é enviado, nunca o arquivo.
+
+</details>
+
+<details>
+<summary><b>Emulação de função (desligada por padrão)</b></summary>
+
+<br>
+
+Para quando você quer ir fundo num `.exe` e ver o que uma função faz de verdade, tipo a rotina que decifra a config. O `code_workbench(action="emulate")` roda **uma** função PE x86/x64 dentro do emulador Unicorn. Nada roda na CPU da sua máquina, as APIs do Windows viram stubs que só anotam a chamada, `syscall`/`int` param tudo e tem teto de instruções e de tempo. Você recebe o valor de retorno, as APIs chamadas, a memória escrita e as strings que apareceram decifradas.
+
+Ela vem **desligada**. O agente não consegue ligar sozinho, só você:
+
+```bash
+uv sync --extra dev --extra emu          # instala o unicorn
+# defina REATLAS_ENABLE_EMULATION=1 no ambiente do servidor MCP / da CLI e reinicie
+uv run reatlas wb emulate --case-id <id> --address 0x140001000 --arg buf:64 --arg hex:1f2e3d --arg 3
+```
+
+Argumentos aceitos: inteiro, `0x..`, `str:texto`, `wstr:texto`, `hex:..` ou `buf:N` (buffer zerado de saída). O resultado é emulação, não execução real, então entra no caderno como inferência.
 
 </details>
 

@@ -17,6 +17,10 @@ def _env_int(name: str, default: int, *, minimum: int = 1) -> int:
         return default
 
 
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _env_path(name: str) -> Path | None:
     raw = os.environ.get(name, "").strip()
     return Path(raw).expanduser() if raw else None
@@ -89,6 +93,10 @@ class ReAtlasConfig:
     # Opt-in hash-only reputation API keys (OFF by default; never upload files)
     mb_api_key: str | None = field(default_factory=lambda: os.environ.get("REATLAS_MB_API_KEY", "").strip() or None)
     vt_api_key: str | None = field(default_factory=lambda: os.environ.get("REATLAS_VT_API_KEY", "").strip() or None)
+
+    # Opt-in isolated function emulation (Block 13, E1). OFF by default: the only feature that runs target code
+    # (inside Unicorn, no real syscalls). Only the operator can enable it via the environment, never a tool argument.
+    emulation_enabled: bool = field(default_factory=lambda: _env_flag("REATLAS_ENABLE_EMULATION"))
 
     # Optional allowlist for strict multi-tenant or HTTP server deployments
     allowed_roots: list[Path] = field(default_factory=list)
