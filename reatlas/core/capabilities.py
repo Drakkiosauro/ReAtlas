@@ -554,7 +554,7 @@ class CapabilityRegistry:
                 functional_error="jadx not found",
                 error="jadx not found",
             )
-        res = self.runner.run([path, "--version"], timeout_sec=15)
+        res = self.runner.run([path, "--version"], timeout_sec=15, java_home=self.tools_java_home())
         version = self._first_nonempty_line(res.stdout or res.stderr)
         err = None if res.returncode == 0 else (res.stderr.strip() or f"exit={res.returncode}")
         return EngineCapability(
@@ -568,6 +568,13 @@ class CapabilityRegistry:
             source=source,
             error=err,
         )
+
+    def tools_java_home(self) -> Path | None:
+        """JAVA_HOME for Java CLIs (JADX) when the system has no Java: the JDK 25 found by `jdk25` (e.g. tools/jdk25)."""
+        if os.environ.get("JAVA_HOME", "").strip() or shutil.which("java"):
+            return None
+        cap = self.get_engine("jdk25")
+        return Path(cap.path) if cap is not None and cap.available and cap.path else None
 
     def _probe_ilspycmd(self) -> EngineCapability:
         dotnet_tools = Path.home() / ".dotnet" / "tools"

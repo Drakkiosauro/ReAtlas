@@ -25,6 +25,12 @@ class JadxAdapter(BaseAdapter):
 
     engine_name = "jadx"
 
+    def run(self, args, **kwargs):  # noqa: ANN001, ANN003, ANN201
+        # jadx.bat needs Java; fall back to the bundled tools/jdk25 when the system has none
+        if kwargs.get("java_home") is None:
+            kwargs["java_home"] = self.capabilities.tools_java_home()
+        return super().run(args, **kwargs)
+
     def cache_root_for(self, sha256: str) -> Path:
         return self.config.cache_dir / "jadx" / sha256.lower()
 

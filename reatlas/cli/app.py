@@ -328,6 +328,112 @@ def cmd_install_skill(
     _finish(env, as_json=as_json, renderer=render_install_skill)
 
 
+def _split_csv(values: list[str]) -> list[str]:
+    return [p.strip().lower() for v in values for p in v.split(",") if p.strip()]
+
+
+def _render_setup_tools(envelope: ToolEnvelope) -> None:
+    from rich.table import Table
+
+    if not envelope.ok:
+        err = envelope.error
+        console.print(Panel(f"[bold red]{err.code if err else 'ERROR'}[/bold red]: {err.message if err else ''}",
+                            title="ReAtlas setup-tools", border_style="red"))
+        return
+    sm = envelope.summary or {}
+    colors = {"installed": "green", "already_present": "cyan", "planned": "yellow", "skipped": "dim", "failed": "red"}
+    plat = f"  ({sm['platform']})" if sm.get("platform") else ""
+    table = Table(title=f"setup-tools → {sm.get('tools_dir')}{plat}", show_lines=False)
+    for col in ("Componente", "Status", "Versão", "Tamanho", "Verificação", "Detalhe"):
+        table.add_column(col, overflow="fold")
+    for r in sm.get("results", []):
+        size = r.get("size_bytes")
+        st = r["status"]
+        table.add_row(r["title"], f"[{colors.get(st, 'white')}]{st}[/]", r.get("version") or "",
+                      f"{size / 2**20:.0f} MB" if size else "", r.get("verified") or "",
+                      r.get("note") or r.get("path") or "")
+    console.print(table)
+    if sm.get("status") == "dry_run":
+        console.print(f"[yellow]Dry-run:[/yellow] ~{sm.get('download_bytes_planned', 0) / 2**20:.0f} MB seriam baixados. "
+                      "Rode sem --dry-run para instalar.")
+    elif sm.get("status") == "cancelled":
+        console.print("[yellow]Cancelado.[/yellow]")
+    for h in sm.get("hints", []):
+        console.print(f"[dim]• {h}[/dim]")
+
+
+@app.command("setup-tools")
+def cmd_setup_tools(
+    only: list[str] = typer.Option([], "--only", help="Install only these components (comma-separated or repeated): "
+                                   "jdk25, ghidra, radare2, die, capa-rules, capa-sigs, jadx, ilspycmd, upx, 7zip."),
+    skip: list[str] = typer.Option([], "--skip", help="Components to skip (e.g. --skip ghidra)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Show what would be downloaded (sizes, versions) without installing."),
+    force: bool = typer.Option(False, "--force", help="Reinstall even if the component is already detected."),
+    tools_dir: Optional[str] = typer.Option(None, "--tools-dir", help="Destination (default: the tools/ folder ReAtlas already scans, or REATLAS_TOOLS_DIR)."),
+    keep_downloads: bool = typer.Option(False, "--keep-downloads", help="Keep the downloaded archives in tools/_downloads."),
+    yes: bool = typer.Option(False, "--yes", "-y", help="Do not ask for confirmation."),
+    as_json: bool = typer.Option(False, "--json", help="Emit canonical ToolEnvelope JSON (implies no progress bars)."),
+) -> None:
+    """Download and lay out every optional external engine (Ghidra, JDK 25, radare2, DIE, capa-rules/sigs, JADX...)."""
+    from contextlib import nullcontext
+
+    from rich.progress import BarColumn, DownloadColumn, Progress, TextColumn, TransferSpeedColumn
+
+    from reatlas.cli.setup_tools import run_setup
+
+    progress_ui = None if as_json else Progress(
+        TextColumn("[cyan]{task.description}"), BarColumn(), DownloadColumn(), TransferSpeedColumn(),
+        console=console, transient=True,
+    )
+    tasks: dict[str, int] = {}
+
+    def _progress(label: str, done: int, total: int | None) -> None:
+        if progress_ui is None:
+            return
+        if label not in tasks:
+            tasks[label] = progress_ui.add_task(label, total=total)
+        progress_ui.update(tasks[label], completed=done, total=total)
+
+    def _confirm(preview: list, total: int) -> bool:
+        if yes or as_json:
+            return True
+        names = ", ".join(r.title.split(" (")[0] for r in preview if r.status == "planned")
+        return typer.confirm(f"Baixar e instalar {names} (~{total / 2**20:.0f} MB)?", default=True)
+
+    def _op() -> ToolEnvelope:
+        ctx = progress_ui if progress_ui is not None else nullcontext()
+        with ctx:
+            result = run_setup(
+                tools_dir=tools_dir, only=_split_csv(only) or None, skip=_split_csv(skip) or None, dry_run=dry_run,
+                force=force, keep_downloads=keep_downloads, progress=_progress,
+                confirm=None if dry_run else _confirm_outside(progress_ui, _confirm),
+            )
+        failed = result["counts"].get("failed", 0)
+        return ToolEnvelope(ok=True, tool="setup_tools",
+                            completeness=CompletenessStatus.PARTIAL if failed else CompletenessStatus.COMPLETE,
+                            summary=result)
+
+    env = run_with_error_envelope("setup_tools", _op, soft_limit_chars=64000, hard_limit_bytes=256000)
+    _finish(env, as_json=as_json, renderer=_render_setup_tools)
+    if env.ok and (env.summary or {}).get("counts", {}).get("failed"):
+        raise typer.Exit(code=1)
+
+
+def _confirm_outside(progress_ui, fn):  # noqa: ANN001, ANN202
+    """Pause the live progress display while asking the yes/no question."""
+    def _wrapped(preview, total):  # noqa: ANN001, ANN202
+        if progress_ui is not None:
+            progress_ui.stop()
+            _render_setup_tools(ToolEnvelope(ok=True, tool="setup_tools", completeness=CompletenessStatus.PARTIAL,
+                                             summary={"results": [r.as_dict() for r in preview], "hints": [],
+                                                      "tools_dir": "plano de instalação", "platform": ""}))
+        ok = fn(preview, total)
+        if progress_ui is not None:
+            progress_ui.start()
+        return ok
+    return _wrapped
+
+
 @app.command("yara-gen")
 def cmd_yara_gen(
     case_id_or_file: str = typer.Argument(

@@ -103,15 +103,18 @@ Você precisa de Python 3.11 ou mais novo e do [`uv`](https://docs.astral.sh/uv/
 > [!NOTE]
 > O `flare-floss` depende do `binary2strings`, que pode precisar do [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) para compilar no Windows. Se o `uv sync` falhar nesse pacote, instale o Build Tools e rode de novo.
 
-Só com isso todas as ferramentas já respondem. O que faltar cai numa alternativa mais limitada, e a resposta avisa. Para ter tudo completo (descompilação, xrefs, regras do capa etc.), veja os motores externos logo abaixo.
+Só com isso todas as ferramentas já respondem. O que faltar cai numa alternativa mais limitada, e a resposta avisa. Para ter tudo completo (descompilação, xrefs, regras do capa etc.), rode o `setup-tools`, que baixa todos os motores externos de uma vez.
 
 ```bash
 git clone https://github.com/Drakkiosauro/ReAtlas.git
 cd ReAtlas
 uv sync --extra dev          # cria o .venv com o ReAtlas e os motores em Python (capa, FLOSS, LIEF, YARA...)
+uv run reatlas setup-tools   # baixa Ghidra, JDK 25, radare2, DIE, capa-rules/sigs, JADX, ilspycmd, UPX e 7-Zip
 uv run reatlas doctor        # mostra quais motores ele achou e quais alternativas estão em uso
 uv run reatlas triage C:\Windows\System32\hostname.exe
 ```
+
+O `setup-tools` mostra o plano (versão e tamanho de cada coisa, uns 800 MB no total, quase tudo Ghidra) e pede confirmação antes de baixar. Ele pula o que você já tem, confere o SHA-256 publicado por cada projeto e coloca tudo na pasta `tools/` que o ReAtlas já procura, então não precisa configurar variável nenhuma. Opções úteis: `--dry-run` (só mostra o plano), `--only ghidra,jadx`, `--skip ghidra`, `--force` (reinstala) e `--tools-dir <pasta>`.
 
 Para ligar num cliente MCP (ele faz backup da sua configuração em `.bak` antes):
 
@@ -126,7 +129,7 @@ uv run reatlas install-skill --apply                    # skill opcional para o 
 
 <br>
 
-Os motores em Python funcionam de cara. Para ter descompilação e o resto, coloque estes numa pasta `tools/` ao lado do projeto, ou aponte a variável de ambiente para onde eles estiverem:
+Os motores em Python funcionam de cara. O jeito fácil de ter o resto é `uv run reatlas setup-tools`. Se preferir instalar na mão, coloque estes numa pasta `tools/` ao lado do projeto, ou aponte a variável de ambiente para onde eles estiverem:
 
 | Motor | Para que serve | Variável |
 |---|---|---|
@@ -139,7 +142,7 @@ Os motores em Python funcionam de cara. Para ter descompilação e o resto, colo
 | `upx`, `7z`, `pycdc` | mais extratores no `extract_embedded` | `PATH` |
 | `unicorn` (extra `emu`) | emulação de função, opt-in | `REATLAS_ENABLE_EMULATION=1` |
 
-Rode `uv run reatlas doctor` para ver o que ele achou e o que ainda falta.
+Rode `uv run reatlas doctor` para ver o que ele achou e o que ainda falta. O `pycdc` não tem binário oficial, então o `setup-tools` não baixa ele. O `ilspycmd` precisa do [.NET SDK](https://dotnet.microsoft.com/download) instalado. No Linux e no macOS, o `setup-tools` baixa JDK, Ghidra, capa-rules/sigs e JADX, e avisa como instalar o resto pelo gerenciador de pacotes.
 
 Os casos e a base de conhecimento ficam em `~/.reatlas` (dá para mudar com `REATLAS_HOME`). A consulta de reputação online fica desligada até você definir `REATLAS_VT_API_KEY` ou `REATLAS_MB_API_KEY`, e mesmo assim só o hash é enviado, nunca o arquivo.
 
